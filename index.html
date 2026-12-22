@@ -1,0 +1,617 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>松子的导演工作台 · 公开分享版</title>
+  <style>:root{--bg:#0d1420;--panel:#131e2c;--panel2:#1b2a3a;--line:#2b3b4f;--text:#f1f4f8;--muted:#9aabc1;--accent:#ffb54c;--accentText:#14202c;--soft:rgba(255,181,76,.12);--font:"Microsoft YaHei UI","Microsoft YaHei","PingFang SC",system-ui,sans-serif;--panelOpacity:1;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;color:var(--text);background:var(--bg);font:14px/1.5 var(--font);min-height:100vh}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}button:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}[hidden]{display:none!important}#backdrop{position:fixed;inset:0;z-index:-1;background-size:cover;background-position:center;pointer-events:none}
+.app-header{height:72px;display:flex;align-items:center;gap:22px;justify-content:space-between;border-bottom:1px solid var(--line);padding:0 clamp(16px,2.4vw,38px);background:var(--bg);position:sticky;top:0;z-index:8}.identity{display:flex;gap:13px;align-items:center;min-width:240px}.identity strong{font-size:16px;font-weight:750;letter-spacing:.02em;display:block}.identity small{display:block;color:var(--muted);font-size:9px;font-weight:700;letter-spacing:.27em}.logo{width:36px;height:36px;border-radius:9px;background:var(--accent);display:flex;gap:3px;align-items:center;justify-content:center;transform:rotate(-7deg);box-shadow:0 8px 22px #0003}.logo i{display:block;width:5px;background:var(--accentText);height:18px;border-radius:1px;transform:skewY(-17deg)}.logo i:nth-child(2){height:25px}.logo i:nth-child(3){height:12px}.mode-nav{display:flex;align-items:center;border:1px solid var(--line);border-radius:9px;background:var(--panel);padding:4px;gap:2px}.mode-nav button{border:0;background:transparent;padding:9px 18px;color:var(--muted);border-radius:6px;font-weight:600;white-space:nowrap}.mode-nav button.active{background:var(--panel2);color:var(--text);box-shadow:0 1px 4px #0003}.header-right{display:flex;align-items:center;gap:8px}.status{font-size:11px;color:var(--muted);white-space:nowrap;display:flex;gap:6px;align-items:center}.status i,.live-mark{display:inline-block;background:#65d5a1;width:7px;height:7px;border-radius:50%;box-shadow:0 0 11px #65d5a177}.icon-button,.small-button,.secondary-button{background:var(--panel2);border:1px solid var(--line);border-radius:6px;color:var(--text);padding:7px 11px;font-size:12px;white-space:nowrap}.icon-button:hover,.small-button:hover,.secondary-button:hover{border-color:var(--accent)}.text-button{color:var(--muted);background:transparent;border:0;padding:2px 5px;font-size:12px}.text-button:hover{color:var(--accent)}.workspace{max-width:1800px;margin:0 auto;padding:18px clamp(16px,2.4vw,38px) 28px}.card{background:color-mix(in srgb,var(--panel) calc(var(--panelOpacity)*100%),transparent);border:1px solid var(--line);border-radius:11px;box-shadow:0 10px 45px #00000013;min-width:0}.toolbar{margin-bottom:15px}.toolbar-top{display:flex;align-items:flex-start;gap:10px;padding:11px 12px}.category-bar{display:flex;gap:6px;flex-wrap:wrap;flex:1}.category{border:1px solid transparent;border-radius:6px;background:var(--panel2);color:var(--muted);padding:8px 12px;font-size:12px;font-weight:650;white-space:nowrap;display:flex;align-items:center;gap:6px}.category:hover{border-color:var(--line);color:var(--text)}.category.active{color:var(--accentText);background:var(--accent);border-color:var(--accent)}.category .mark{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--accent)}.category.active .mark{background:var(--accentText)}.category .chev{font-size:9px;opacity:.8}.options-panel:not(:empty){border-top:1px solid var(--line);padding:15px 15px 17px}.panel-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}.panel-heading h3{font-size:14px;margin:0}.muted{color:var(--muted);font-size:12px}.option-search{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.option-search input{width:180px}.chips{display:flex;gap:7px;flex-wrap:wrap;max-height:196px;overflow:auto;padding:2px 2px 4px}.chip{border:1px solid var(--line);background:var(--panel2);border-radius:6px;color:var(--text);font-size:12px;font-weight:550;padding:8px 11px;white-space:nowrap;transition:border .15s,background .15s}.chip:hover{border-color:var(--accent)}.chip.active{background:var(--soft);color:var(--accent);border-color:var(--accent)}.chip.add{border-style:dashed;color:var(--muted);background:transparent}.chip .dot{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:5px;background:#59ca9c}.chip .dot.pending{background:#d3a45e}.detail-panel{margin-top:12px;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);display:grid;gap:9px}.detail-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.detail-label{font-size:12px;color:var(--muted);min-width:83px}.details-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.detail-panel .chip{padding:5px 8px}.detail-panel p{margin:0;font-size:12px;color:var(--muted)}.actionbar{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.layout{display:grid;grid-template-columns:minmax(0,1.95fr) minmax(300px,1fr);gap:15px;align-items:start}.layout.collapsed{grid-template-columns:minmax(0,1fr) 100px}.main-column{display:grid;gap:15px;min-width:0}.stage-header,.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 15px}.stage-header{border-bottom:1px solid var(--line);flex-wrap:wrap}.stage-title,.stage-actions{display:flex;gap:9px;align-items:center;flex-wrap:wrap}h2{font-size:14px;margin:0;font-weight:750;letter-spacing:.02em}.segmented{display:flex;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:3px;gap:2px;white-space:nowrap}.segmented button{border:none;background:transparent;color:var(--muted);padding:5px 7px;border-radius:4px;font-size:11px}.segmented button.active{background:var(--panel2);color:var(--text)}select,input[type=text],input[type=url],input[type=password],input[type=number],input[type=search],textarea{border:1px solid var(--line);background:var(--bg);padding:8px 10px;border-radius:6px;min-width:0;outline:0}select{font-size:12px;max-width:100%;padding:7px 9px}textarea{width:100%;display:block;resize:vertical;line-height:1.75}textarea::placeholder,input::placeholder{color:var(--muted);opacity:.65}.stage-body{position:relative;background:#090e15;display:flex;align-items:center;justify-content:center;min-height:360px;height:clamp(360px,47vw,515px);overflow:hidden;padding:12px}.viewfinder{position:relative;background:#1a242e;box-shadow:0 10px 40px #0006;overflow:hidden;max-height:100%;max-width:100%;border:1px solid #526477;aspect-ratio:16/9;width:100%;display:flex;align-items:stretch;justify-content:center;border-radius:3px}.viewfinder canvas{width:100%;height:100%;display:block;touch-action:none;min-height:0}.stage-badge{position:absolute;left:20px;bottom:19px;display:flex;gap:7px;align-items:center;pointer-events:none}.stage-badge span,.frame-info span{color:#e9f1fd;font:10px/1.4 ui-monospace,monospace;background:#071019a6;padding:4px 6px;border-radius:3px;letter-spacing:.04em}.frame-info{position:absolute;right:10px;top:10px;display:flex;gap:6px;pointer-events:none}.guides{position:absolute;inset:0;pointer-events:none;display:none}.guides.visible{display:block}.guides div{position:absolute;background:#ffffff77}.guides div:nth-child(1){left:33.333%;width:1px;height:100%}.guides div:nth-child(2){left:66.666%;width:1px;height:100%}.guides div:nth-child(3){top:33.333%;height:1px;width:100%}.guides div:nth-child(4){top:66.666%;height:1px;width:100%}.canvas-error{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#ffc86b;padding:25px;text-align:center;background:#101721}.player{display:flex;align-items:center;gap:10px;padding:12px 14px;border-top:1px solid var(--line);flex-wrap:wrap}.player input[type=range]{flex:1;min-width:100px}.play{width:34px;height:34px;border-radius:7px;background:var(--accent);color:var(--accentText);border:0;font-weight:bold}.time{font:12px ui-monospace,monospace;color:var(--muted);min-width:36px}.inline-check{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;font-size:11px;color:var(--muted)}input[type=checkbox],input[type=range]{accent-color:var(--accent)}.preview-notice{border-top:1px solid var(--line);font-size:11px;color:var(--muted);padding:8px 14px}.preview-notice.warn{color:#e6b96f}.description-card textarea{width:calc(100% - 30px);margin:0 15px}.description-foot{display:flex;justify-content:space-between;padding:7px 15px 11px}.prompt-card{position:sticky;top:88px;min-height:300px}.prompt-card .section-head{border-bottom:1px solid var(--line)}#prompt-inner{padding:13px;display:grid;gap:11px}.prompt-selection{display:flex;gap:5px;flex-wrap:wrap}.summary-tag{font-size:10px;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:4px 6px;line-height:1.3}.summary-tag b{color:var(--text);font-weight:600}.prompt-heading{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:11px}#prompt{min-height:390px;height:clamp(360px,43vw,550px);font-size:12px;line-height:1.85;resize:vertical;background:var(--bg)}.prompt-actions{display:flex;gap:7px;flex-wrap:wrap}.primary-button{background:var(--accent);color:var(--accentText);border:1px solid var(--accent);border-radius:6px;padding:9px 12px;font-weight:750;font-size:12px;flex:1;white-space:nowrap}.primary-button:hover{filter:brightness(1.08)}.secondary-button{padding:9px 12px}.prompt-bottom{font-size:11px;color:var(--muted);line-height:1.65}.message{font-size:12px;color:var(--muted);white-space:pre-wrap}.message:empty{display:none}.message.error{color:#ff9c9c}.message.ok{color:#86d6a8}.footer{display:flex;justify-content:space-between;gap:10px;padding:12px clamp(16px,2.4vw,38px);border-top:1px solid var(--line);color:var(--muted);font-size:10px;letter-spacing:.04em}.footer i{display:inline-block;width:6px;height:6px;background:var(--accent);border-radius:50%;margin:0 4px}.collapsed #prompt-inner{display:none}.collapsed .prompt-card{min-height:0}.collapsed .prompt-card .section-head{flex-direction:column;align-items:flex-start}.person-layout{display:grid;grid-template-columns:190px minmax(0,1fr);gap:14px}.person-list{display:grid;gap:5px;max-height:240px;overflow:auto;align-content:start}.person-item{display:flex;gap:8px;align-items:center;width:100%;padding:8px;border:1px solid var(--line);background:var(--panel2);border-radius:6px;text-align:left;color:var(--muted)}.person-item.active{border-color:var(--accent);color:var(--text)}.person-dot{width:12px;height:12px;border-radius:50%;flex-shrink:0}.person-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.field{display:grid;gap:5px;min-width:0}.field>label,.field>span{font-size:12px;color:var(--muted)}.field input[type=range]{width:100%}.field.full{grid-column:1/-1}.palette{display:grid;grid-template-columns:repeat(20,1fr);gap:5px}.swatch{width:100%;min-width:0;aspect-ratio:1;border:1px solid #ffffff35;border-radius:4px}.swatch.active{outline:2px solid var(--text);outline-offset:1px}.color-line{display:flex;align-items:center;gap:9px}.color-line input[type=color]{width:40px;height:31px;border:0;padding:0;background:none}.color-line input[type=text]{width:105px}.track{display:grid;grid-template-columns:1fr 1fr;gap:9px;align-items:center}.track-head{grid-column:1/-1;display:flex;align-items:center;gap:5px}.trackbar{height:7px;background:var(--panel2);border:1px solid var(--line);border-radius:4px;position:relative;grid-column:1/-1}.trackbar i{position:absolute;height:100%;background:var(--accent);border-radius:3px}.track-card{border:1px solid var(--line);border-radius:7px;padding:10px;display:grid;gap:8px}.image-card{min-height:410px}.image-main{padding:15px;display:grid;gap:14px}.image-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:9px}.asset-preview{position:relative;border:1px solid var(--line);background:var(--bg);min-height:210px;padding:16px;border-radius:8px;display:flex;align-items:center;justify-content:center;overflow:hidden;color:var(--muted);text-align:center}.asset-preview img{display:block;max-width:100%;max-height:420px;object-fit:contain}.asset-preview .placeholder{display:grid;gap:8px;justify-items:center}.asset-preview .placeholder b{font-size:35px;color:var(--accent);font-weight:400}.image-actions{display:flex;gap:7px;flex-wrap:wrap}.lock-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.lock-grid label{display:flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--panel2);border-radius:6px;padding:8px;font-size:12px}.small-note{font-size:11px;color:var(--muted);line-height:1.6}.file-label{display:inline-flex;align-items:center;gap:6px;padding:8px 11px;border:1px solid var(--line);border-radius:6px;font-size:12px;cursor:pointer;background:var(--panel2)}.file-label input[type=file]{display:none}dialog{border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--text);width:min(620px,calc(100vw - 32px));max-height:86vh;padding:0;box-shadow:0 22px 100px #0009}dialog::backdrop{background:#07101bb5;backdrop-filter:blur(4px)}.modal-head{padding:16px 19px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}.modal-head h2{font-size:16px}.modal-body{padding:18px;display:grid;gap:14px}.modal-actions{padding:14px 19px;border-top:1px solid var(--line);display:flex;gap:8px;justify-content:flex-end}.modal-actions .primary-button{flex:0 1 auto;min-width:105px}.modal-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.modal-body p{margin:0}.modal-body .field textarea{min-height:80px}.theme-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.theme-card{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:10px;text-align:left}.theme-card.active{border-color:var(--accent)}.theme-sample{height:42px;border-radius:5px;display:flex;padding:6px;gap:5px}.theme-sample span{width:20%;border-radius:3px}.theme-sample i{flex:1;border-radius:3px}.theme-card strong{display:block;margin-top:7px;font-size:12px}.color-field{display:flex;gap:7px;align-items:center}.color-field input[type=color]{height:32px;width:39px;border:0;background:transparent;padding:0}.color-field input[type=text]{flex:1;min-width:0;width:90px}.warn-box{padding:9px 11px;border:1px solid #b98c494f;border-radius:6px;background:#eab55c0a;color:#dbba7c;font-size:12px}.resource-list{display:grid;gap:6px;max-height:260px;overflow:auto}.resource-list>div{display:flex;justify-content:space-between;align-items:center;padding:8px;border:1px solid var(--line);border-radius:5px;font-size:12px}#toast{position:fixed;bottom:25px;right:25px;background:var(--panel2);color:var(--text);max-width:370px;border:1px solid var(--accent);border-radius:7px;padding:12px 17px;box-shadow:0 8px 35px #0005;z-index:50;opacity:0;pointer-events:none;transform:translateY(8px);transition:.18s}#toast.show{opacity:1;transform:translateY(0)}.switch-btn{display:flex;gap:6px;align-items:center;font-size:12px;color:var(--muted)}.switch-btn input{accent-color:var(--accent)}
+@media(max-width:1050px){.identity{min-width:0}.identity small{display:none}.header-right .status{display:none}.mode-nav button{padding:8px 11px}.header-right .icon-button span{display:none}.layout{grid-template-columns:minmax(0,1.6fr) minmax(265px,1fr)}.stage-body{height:390px}.palette{grid-template-columns:repeat(10,1fr)}}
+@media(max-width:750px){.app-header{height:auto;min-height:65px;gap:8px;flex-wrap:wrap;padding:10px 15px;position:static}.identity strong{font-size:14px}.mode-nav{order:3;width:100%;justify-content:center}.mode-nav button{flex:1}.workspace{padding:12px}.layout,.layout.collapsed{grid-template-columns:1fr}.prompt-card{position:static}.stage-body{min-height:290px;height:350px}.person-layout{grid-template-columns:1fr}.person-list{display:flex;overflow:auto;max-height:none}.person-item{min-width:110px;white-space:nowrap}.modal-grid{grid-template-columns:1fr}.footer{padding:10px 12px}.stage-actions{gap:5px}.player{gap:6px}.palette{grid-template-columns:repeat(10,1fr)}}
+</style>
+</head>
+<body>
+  <div id="backdrop"></div>
+  <header class="app-header">
+    <div class="identity"><div class="logo"><i></i><i></i><i></i></div><div><strong>松子的导演工作台</strong><small>VISUAL DIRECTOR · 公开分享版</small></div></div>
+    <nav id="mode-nav" class="mode-nav" aria-label="创作模式"></nav>
+    <div class="header-right"><span id="save-status" class="status"><i></i>本地保存</span><button id="theme-btn" class="icon-button" title="主题">◐ <span>主题</span></button><button id="data-btn" class="icon-button" title="资源与备份">▤ <span>资源</span></button><button id="api-btn" class="icon-button" title="API 设置">⚙ <span>API</span></button></div>
+  </header>
+  <main class="workspace">
+    <section class="toolbar card" id="toolbar">
+      <div class="toolbar-top"><div id="category-bar" class="category-bar"></div><button class="small-button subtle" id="reset-btn" title="重置当前设置">↻ 重置</button></div>
+      <div id="options-panel" class="options-panel"></div>
+    </section>
+    <div class="layout" id="workspace-layout">
+      <section class="main-column">
+        <section id="video-workspace" class="card stage-card">
+          <div class="stage-header"><div class="stage-title"><span class="live-mark"></span><h2>三维预演</h2><span class="muted" id="preview-label">摄影视角</span></div>
+            <div class="stage-actions"><div class="segmented" id="view-controls"></div><select id="ratio-control" title="画幅比例"><option>16:9</option><option>9:16</option><option>1:1</option><option>4:3</option><option>2.39:1</option></select><button id="snap-btn" class="small-button" title="导出当前预演 PNG">⇩ 截图</button></div></div>
+          <div class="stage-body" id="stage-body">
+            <div class="viewfinder" id="viewfinder"><canvas id="preview" aria-label="真实三维摄影机预演"></canvas><div id="guides" class="guides"><div></div><div></div><div></div><div></div></div><div id="canvas-error" class="canvas-error" hidden></div><div class="frame-info"><span id="frame-ratio">16:9</span><span id="frame-shot">—</span></div></div>
+            <div class="stage-badge"><span>WEBGL</span><span id="person-count">1 人</span></div>
+          </div>
+          <div class="player"><button id="play-btn" class="play" title="播放 / 暂停">▶</button><button id="restart-btn" class="small-button" title="回到起点">↶</button><input id="timeline" type="range" min="0" max="1000" value="0" aria-label="预演进度"><span id="progress-text" class="time">0%</span><label class="inline-check"><input id="loop-toggle" type="checkbox" checked> 循环</label><label class="inline-check"><input id="guide-toggle" type="checkbox"> 辅助线</label><label class="inline-check"><input id="neutral-toggle" type="checkbox"> 白模</label></div>
+          <div id="preview-notice" class="preview-notice"></div>
+        </section>
+        <section id="image-workspace" class="card image-card" hidden></section>
+        <section class="card description-card"><div class="section-head"><h2 id="desc-title">画面描述</h2><span class="muted">自由描述 · 最终输出</span></div><textarea id="description" rows="4" placeholder="描述画面中发生的内容，人物动作、场景、情绪……"></textarea><div class="description-foot"><span class="muted" id="description-count">0 字</span><button id="reset-desc-btn" class="text-button">清空描述</button></div></section>
+      </section>
+      <aside class="card prompt-card" id="prompt-card"><div class="section-head"><h2>提示词输出</h2><button id="collapse-prompt" class="text-button">收起 ▸</button></div>
+        <div id="prompt-inner"><div class="prompt-selection" id="selected-summary"></div><div class="prompt-heading"><span>固定结构</span><span id="prompt-count" class="muted"></span></div><textarea id="prompt" readonly spellcheck="false" aria-label="最终提示词"></textarea><div id="api-message" class="message" aria-live="polite"></div><div class="prompt-actions"><button id="generate-prompt" class="primary-button">✦ 智能整合</button><button id="copy-prompt" class="secondary-button">复制</button><button id="export-prompt" class="secondary-button">导出 TXT</button></div><div class="prompt-bottom" id="prompt-bottom"></div></div>
+      </aside>
+    </div>
+  </main>
+  <footer class="footer"><span>PUBLIC EDITION <i></i> 预演参数与文本独立</span><span id="footer-status">准备就绪</span></footer>
+  <dialog id="modal"><div id="modal-content"></div></dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script>(function(){
+  const item=(id,name,text,preview=null,details=[])=>({id,name,text,preview,details});
+  const mod=(name,opts)=>({name,opts:opts.split('|')});
+  const move=(id,name,text,type,extra={})=>item(id,name,text,{type,...extra},[mod('运动速度','缓慢|匀速|快速'),mod('过渡节奏','平滑启停|匀速|逐渐加速|逐渐减速'),...(type==='orbit'||type==='spiral'?[mod('环绕方向','顺时针|逆时针'),mod('环绕角度','90°|180°|360°')]:['truck','pan'].includes(type)?[mod('运动方向','向左|向右')]:['crane','tilt'].includes(type)?[mod('运动方向','向上|向下')]:[])]);
+  const C={
+    composition:{label:'构图',field:'构图',options:[item('center','中心构图','主体位于画面视觉中心，突出人物。','center'),item('thirdleft','三分法 · 左','主体位于左侧三分线附近，保留空间层次。','thirdleft'),item('thirdright','三分法 · 右','主体位于右侧三分线附近。','thirdright'),item('negative','负空间构图','主体偏离中心，保留大面积负空间。','negative'),item('symmetry','对称构图','画面围绕中心轴保持对称平衡。','center'),item('frame','框架构图','使用前景结构形成视觉框架，突出主体。'),item('layered','前中后景构图','利用前景、中景及后景形成空间纵深。')]},
+    light:{label:'光影',field:'光影',multi:true,options:[item('neutral','自然柔光','均衡自然柔光，明暗过渡柔和。','neutral'),item('front','正面光','主光从摄影机附近照射人物正面。','front'),item('side','侧光','从人物侧方照射，强调明暗分区与体积。','side'),item('back','逆光','主光从主体背后照射，突出轮廓。','back'),item('rembrandt','伦勃朗光','侧前方主光形成戏剧化面部明暗及三角形受光区。','rembrandt'),item('butterfly','蝴蝶光','正面高位主光在鼻下形成对称阴影。','butterfly'),item('loop','环形光','略高于眼睛的偏轴主光形成小鼻影。','loop'),item('split','分割光','侧面主光将人物脸部分为亮暗两区。','split'),item('rim','轮廓光','侧逆向光勾勒人物边缘。','rim'),item('hair','发丝光','后上方光源突出发丝轮廓。','hair'),item('top','顶光','光源位于主体上方，阴影向下。','top'),item('bottom','底光','低位向上照明，营造异常氛围。','bottom'),item('high','高调光','整体明亮、低反差、阴影较少。','high'),item('low','低调光','大面积暗部衬托主体局部受光。','low'),item('golden','黄金时刻','温暖低角度阳光与较长阴影。','golden'),item('blue','蓝调时刻','柔和冷蓝环境光。','blue'),item('fog','体积雾光','雾中散射营造可见光束与空气层次。','fog'),item('dual','冷暖双色光','暖金主光与冷蓝补光塑造立体轮廓。','dual')]},
+    motion:{label:'运镜',field:'运镜',options:[move('static','固定镜头','摄影机位置及朝向保持稳定。','static'),move('push','推镜','摄影机沿实际空间向主体靠近。','push'),move('pull','拉镜','摄影机逐渐远离主体，揭示空间。','pull'),move('orbit','环绕镜头','摄影机围绕主体沿圆弧移动并保持取景。','orbit',{degrees:180}),move('spiral','螺旋推近','环绕主体的同时逐渐缩短摄影机距离。','spiral',{degrees:180}),move('truck','横移镜头','摄影机沿横向平移。','truck'),move('pan','摇镜头','摄影机原地水平旋转。','pan'),move('tilt','俯仰镜头','摄影机原地垂直旋转。','tilt'),move('crane','升降镜头','摄影机整体垂直升降。','crane'),move('zoom','变焦镜头','保持机位，通过镜头焦距变化改变视野。','zoom'),move('roll','滚转镜头','摄影机绕镜头轴旋转。','roll'),move('shake','呼吸感微晃','轻微平滑的手持运动。','shake')]},
+    grade:{label:'色调',field:'色调',options:[item('neutral','中性色调','真实自然的中性色彩。','neutral'),item('cool','冷色调','冷蓝灰色调，冷静克制。','cool'),item('warm','暖色调','暖金色倾向，温暖柔和。','warm'),item('teal','青橙色调','冷青环境与暖橙主体色彩对比。','teal'),item('desat','低饱和度','低饱和克制的色彩层次。','desat'),item('bw','黑白影调','去除色彩，突出明暗对比。','bw'),item('pastel','柔和粉彩','柔和低反差、通透粉彩。','pastel'),item('vivid','高饱和度','鲜明浓郁且协调的色彩。','vivid')]},
+    shot:{label:'景别',field:'景别',options:[item('els','极远景','极远景（ELS），以环境和空间规模为主。','els'),item('ls','远景','远景（LS），人物全身与大面积环境。','ls'),item('ws','全景','全景（WS），完整展示人物与行动区域。','ws'),item('fs','全身景','全身景（FS），人物从头到脚入画。','fs'),item('mfs','中全景','中全景（MFS），人物头部至膝盖附近。','mfs'),item('cs','牛仔景','牛仔景（CS），人物从头至大腿中部。','cs'),item('ms','中景','中景（MS），人物头部至腰部。','ms'),item('mcu','中近景','中近景（MCU），人物头部至胸口。','mcu'),item('cu','近景','近景（CU），主要呈现面部。','cu'),item('bcu','大近景','大近景（BCU），突出面部细节。','bcu'),item('ecu','大特写','大特写（ECU），聚焦局部细节。','ecu')]},
+    angle:{label:'机位',field:'机位',options:[item('eye','平视','平视机位，自然中性。','eye'),item('high','高角度','高位斜俯拍摄影机。','high'),item('low','低角度','低位仰拍，突出主体力量感。','low'),item('top','俯拍','垂直俯视，突出空间关系。','top'),item('ground','贴地','摄影机接近地面向上拍摄。','ground'),item('profile','侧面','侧面机位拍摄主体轮廓。','profile'),item('threequarter','四分之三侧面','保留正脸和侧脸层次。','threequarter'),item('rear','背面','从人物身后拍摄。','rear'),item('dutch','倾斜机位','倾斜摄影机画面，营造不稳定感。','dutch')]},
+    focus:{label:'焦点',field:'焦点',options:[item('face','人物面部','焦点锁定人物面部。'),item('eyes','人物双眼','精确聚焦人物双眼。'),item('hands','人物手部','突出手部动作及细节。'),item('prop','关键道具','将清晰焦点落在关键道具。'),item('rack','动态拉焦','焦点在前后景间自然转移。'),item('deep','深景深','前中后景保持较高清晰度。')]},
+    lens:{label:'参数',field:'摄影参数',options:[item('24','24mm 广角','24mm广角镜头，强化空间透视。',24,[mod('光圈','f/1.4|f/2.8|f/5.6|f/8')]),item('35','35mm','35mm电影镜头。',35,[mod('光圈','f/1.4|f/2.8|f/5.6|f/8')]),item('50','50mm','50mm标准视角镜头。',50,[mod('光圈','f/1.4|f/2.8|f/5.6|f/8')]),item('85','85mm','85mm人像镜头，收窄视野。',85,[mod('光圈','f/1.4|f/2.8|f/5.6|f/8')])]},
+    language:{label:'镜头语言',field:'镜头语言',options:[item('establish','建立镜头','交代环境、空间和人物关系。'),item('reaction','反应镜头','表现人物对事件的情绪反应。'),item('ots','过肩构图','从一名人物肩后拍摄另一人物。'),item('reverse','正反打关系','对话双方相互呼应的正反打关系镜头。'),item('pov','主观镜头','模拟角色第一视角。'),item('match','动作匹配','通过连续动作完成镜头衔接。')]},
+    editing:{label:'剪辑规则',field:'剪辑衔接规则',toggle:true,multi:true,options:[item('continuity','连续性','保持相邻镜头的环境与人物关系一致。'),item('rhythm','节奏控制','根据场景和叙事力度选择剪辑节奏。'),item('direction','视线一致','建立明确的运动方向和视线关系。'),item('transition','转场衔接','使用合理的视觉过渡连接不同场景。'),item('match','动作连续','利用动作的变化与延续组织画面。')]},
+    environment:{label:'环境',field:'环境',options:[item('studio','中性摄影棚','简洁中性环境。','studio'),item('day','日间自然环境','明亮自然环境光。','day'),item('night','夜间环境','阴暗夜间环境，局部主光。','night')]},
+    effect:{label:'特效',field:'特效',multi:true,options:[item('none','无','无','none'),item('fog','烟雾','轻薄雾气增加空气层次。','fog'),item('spark','光粒子','漂浮的微小发光粒子。','spark'),item('energy','能量辉光','可控能量光晕及光粒子。','spark'),item('rain','雨幕','环境雨滴与湿润反射效果。')]},
+    sound:{label:'音效',field:'音效',multi:true,toggle:true,ai:true,options:[item('ambient','环境音','与场景匹配的环境底音。'),item('breath','呼吸声','符合角色状态的自然呼吸。'),item('heartbeat','心跳声','情绪紧张的低沉心跳。'),item('steps','脚步声','与人物动作同步的脚步声。'),item('impact','撞击音','与画面事件同步的冲击音。'),item('silence','静默','不增加多余声音。')]},
+    face:{label:'人物神态',field:'人物神态',multi:true,toggle:true,ai:true,options:[item('tense','紧张','紧张克制的表情。',null,[mod('程度','轻微|克制|强烈')]),item('fear','惊恐','惊恐、瞳孔变化和呼吸变化。'),item('anger','愤怒','眉部、嘴角及面部肌肉变化。'),item('sad','悲伤','低落情绪，眼神停顿。'),item('calm','平静','自然克制的表情。'),item('glance','眼神闪躲','细微视线变化。'),item('dialog','对话口型','说话时嘴唇自然开合，说完闭合。'),item('inner','心声闭嘴','全程闭嘴、无说话动作。'),item('narration','旁白','画面人物不对旁白嘴型，独立音轨。')]},
+    global:{label:'全局修饰词',field:'全局修饰词',toggle:true,options:[item('short','通用摄影','画面连贯，镜头移动平稳，主体关系清楚。'),item('cine','电影摄影','保持自然的明暗层次和可读的空间关系。'),item('document','纪实质感','自然光线，克制的运动和清晰的细节。')]},
+    style:{label:'视觉风格',field:'视觉风格',toggle:true,options:[item('fantasy','幻想动画','富有想象力的动画场景，清楚的层次和协调的配色。'),item('real','写实摄影','自然材质和真实空间，细节清晰。'),item('comic','绘制插画','富有表现力的绘画造型和色彩。'),item('darkfantasy','暗色幻想','低明度环境，使用局部光线强调主体。')]}
+  };
+  const imagePurposes={
+    character:{name:'人物资产',defaults:'同一角色的正面半身像与全身三视图，比例、发型、服装和身份保持一致，排版整齐。',types:['半身像','全身像','三视图','表情图','群像']},
+    scene:{name:'场景资产',defaults:'完整展示空间结构与建筑布局，不出现人物及无关道具。',types:['正面场景','全景场景','多角度场景','空镜']},
+    prop:{name:'道具资产',defaults:'道具结构清晰，排版整齐，突出材质、比例及关键细节。',types:['单体展示','三视图','细节拆解','变体']},
+    blocking:{name:'占位参考图',defaults:'仅展示人物站位、朝向、空间关系；不同人物采用不同颜色的占位模型，不保留无关文字。',types:['颜色占位','白模占位','俯视站位']},
+    storyboard:{name:'分镜图',defaults:'以所描述的镜头为依据，准确体现构图、场景、人物动作与摄影机关系。',types:['单镜头','宫格分镜']},
+    art:{name:'美术设计',defaults:'清楚展示设计主体的造型、材质、颜色与结构。',types:['概念设计','服装设计','材质设计','环境设计']}
+  };
+  const editPurposes={variant:{name:'人物变体',locks:['人物身份与五官','身体比例','原始构图','人物动作','场景结构'],description:'在保持人物身份一致的基础上，仅修改指定变体。'},scene:{name:'场景变体',locks:['空间结构','建筑结构','家具位置','原始构图'],description:'保持空间结构一致，仅调整指定环境状态。'},prop:{name:'道具变体',locks:['道具结构','比例','构图'],description:'保留道具设计身份，仅调整指定材质或状态。'},quality:{name:'质感增强',locks:['人物身份','构图','空间结构','姿态','原始风格'],description:'改善质感、细节和光影，不重新设计原图。'},style:{name:'风格转换',locks:['人物身份','构图','空间结构','姿态'],description:'将原图转换为指定视觉风格，保持指定内容。'},local:{name:'局部编辑',locks:['未指定区域','原始构图','主体身份'],description:'仅修改指定区域的内容。'}};
+  window.DirectorCatalog={C,item,mod,imagePurposes,editPurposes};
+})();
+
+</script><script>// Dependency-free WebGL preview: procedural meshes, perspective cameras and lights.
+(function () {
+  'use strict';
+  const PI = Math.PI, clamp = (x,a,b)=>Math.max(a,Math.min(b,x));
+  const rad = a=>a*PI/180, mix=(a,b,t)=>a+(b-a)*t;
+  const sub=(a,b)=>a.map((x,i)=>x-b[i]), norm=a=>{const n=Math.hypot(...a)||1;return a.map(x=>x/n)};
+  const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+  const dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0);
+  function mm(a,b){let o=new Float32Array(16);for(let c=0;c<4;c++)for(let r=0;r<4;r++)for(let k=0;k<4;k++)o[c*4+r]+=a[k*4+r]*b[c*4+k];return o}
+  function trans(x,y,z){return new Float32Array([1,0,0,0,0,1,0,0,0,0,1,0,x,y,z,1])}
+  function scale(x,y,z){return new Float32Array([x,0,0,0,0,y,0,0,0,0,z,0,0,0,0,1])}
+  function ry(a){return new Float32Array([Math.cos(a),0,-Math.sin(a),0,0,1,0,0,Math.sin(a),0,Math.cos(a),0,0,0,0,1])}
+  function rx(a){return new Float32Array([1,0,0,0,0,Math.cos(a),Math.sin(a),0,0,-Math.sin(a),Math.cos(a),0,0,0,0,1])}
+  function rz(a){return new Float32Array([Math.cos(a),Math.sin(a),0,0,-Math.sin(a),Math.cos(a),0,0,0,0,1,0,0,0,0,1])}
+  function look(eye,center,up){let z=norm(sub(eye,center)),x=norm(cross(up,z)),y=cross(z,x);return new Float32Array([x[0],y[0],z[0],0,x[1],y[1],z[1],0,x[2],y[2],z[2],0,-dot(x,eye),-dot(y,eye),-dot(z,eye),1])}
+  function persp(fov,aspect,n,f){let t=1/Math.tan(fov/2);return new Float32Array([t/aspect,0,0,0,0,t,0,0,0,0,(f+n)/(n-f),-1,0,0,2*f*n/(n-f),0])}
+  function rgb(hex){let s=String(hex||'#aaaaaa').replace('#','');if(s.length===3)s=s.split('').map(c=>c+c).join('');if(!/^[0-9a-f]{6}$/i.test(s))s='aaaaaa';return [0,2,4].map(i=>parseInt(s.slice(i,i+2),16)/255)}
+  function geoSphere(){const p=[],n=[],idx=[],l=20,k=24;for(let i=0;i<=l;i++){const th=i*PI/l;for(let j=0;j<=k;j++){const ph=j*2*PI/k;const v=[Math.sin(th)*Math.cos(ph),Math.cos(th),Math.sin(th)*Math.sin(ph)];p.push(...v.map(x=>x*.5));n.push(...v)}}for(let i=0;i<l;i++)for(let j=0;j<k;j++){let a=i*(k+1)+j,b=a+k+1;idx.push(a,b,a+1,b,b+1,a+1)}return {p,n,idx}}
+  function geoBox(){let p=[],n=[],idx=[];const faces=[[[1,0,0],[[.5,-.5,-.5],[.5,.5,-.5],[.5,.5,.5],[.5,-.5,.5]]],[[-1,0,0],[[-.5,-.5,.5],[-.5,.5,.5],[-.5,.5,-.5],[-.5,-.5,-.5]]],[[0,1,0],[[-.5,.5,-.5],[-.5,.5,.5],[.5,.5,.5],[.5,.5,-.5]]],[[0,-1,0],[[-.5,-.5,.5],[-.5,-.5,-.5],[.5,-.5,-.5],[.5,-.5,.5]]],[[0,0,1],[[-.5,-.5,.5],[.5,-.5,.5],[.5,.5,.5],[-.5,.5,.5]]],[[0,0,-1],[[.5,-.5,-.5],[-.5,-.5,-.5],[-.5,.5,-.5],[.5,.5,-.5]]]];for(const [normal,pts] of faces){let i=p.length/3;pts.forEach(v=>{p.push(...v);n.push(...normal)});idx.push(i,i+1,i+2,i,i+2,i+3)}return {p,n,idx}}
+  function geoCylinder(){let p=[],n=[],idx=[];const k=24;for(let i=0;i<=k;i++){let a=2*PI*i/k,c=Math.cos(a),s=Math.sin(a);p.push(.5*c,-.5,.5*s,.5*c,.5,.5*s);n.push(c,0,s,c,0,s);if(i<k){let j=i*2;idx.push(j,j+1,j+2,j+1,j+3,j+2)}}return {p,n,idx}}
+  const VERT=`attribute vec3 aPos;attribute vec3 aNormal;uniform mat4 uModel,uView,uProjection;varying vec3 vNormal,vWorld;void main(){vec4 p=uModel*vec4(aPos,1.0);vWorld=p.xyz;vec3 s=vec3(dot(uModel[0].xyz,uModel[0].xyz),dot(uModel[1].xyz,uModel[1].xyz),dot(uModel[2].xyz,uModel[2].xyz));vNormal=normalize(mat3(uModel)*(aNormal/max(s,vec3(0.00001))));gl_Position=uProjection*uView*p;}`;
+  const FRAG=`precision mediump float;varying vec3 vNormal,vWorld;uniform vec3 uColor,uLight,uFill,uKeyColor,uFillColor,uTint,uEye,uFogColor;uniform float uAmbient,uKey,uRim,uSat,uContrast,uFog,uEmissive,uAlpha,uGrid;void main(){vec3 n=normalize(vNormal);float diffuse=max(dot(n,normalize(uLight)),0.0),fill=max(dot(n,normalize(uFill)),0.0);vec3 view=normalize(uEye-vWorld);float rim=pow(1.0-max(dot(n,view),0.0),2.5);float spec=pow(max(dot(n,normalize(normalize(uLight)+view)),0.0),32.0)*0.16;vec3 base=uColor;if(uGrid>0.5){vec2 d=abs(fract(vWorld.xz*2.0+0.5)-0.5);float line=1.0-smoothstep(0.0,0.025,min(d.x,d.y));base=mix(base,vec3(.145,.19,.23),line*.46);}vec3 col=base*(vec3(uAmbient)+diffuse*uKey*uKeyColor+fill*.35*uFillColor)+rim*uRim*uKeyColor*.22+spec*uKeyColor*uKey;col=mix(col,base,uEmissive);col*=uTint;float lum=dot(col,vec3(.2126,.7152,.0722));col=mix(vec3(lum),col,uSat);col=(col-.45)*uContrast+.45;float fog=1.0-exp(-uFog*length(uEye-vWorld));col=mix(col,uFogColor,clamp(fog,0.0,.85));gl_FragColor=vec4(clamp(col,0.0,1.0),uAlpha);}`;
+  const LIGHTS={
+    neutral:{dir:[-.7,1.1,.9],ambient:.40,key:.82,rim:.40,keyColor:'#fff2df',fillColor:'#b5c8e6'},
+    front:{dir:[0,.45,1],ambient:.45,key:.9,rim:.12},
+    side:{dir:[1,.45,.05],ambient:.22,key:1.0,rim:.28},
+    back:{dir:[-.3,.5,-1],ambient:.16,key:1.1,rim:1.1},
+    rembrandt:{dir:[-.9,.8,.65],ambient:.18,key:1.05,rim:.25},
+    butterfly:{dir:[0,1.1,.8],ambient:.33,key:1.05,rim:.16},
+    loop:{dir:[-.4,.7,1],ambient:.35,key:.9,rim:.16},
+    split:{dir:[1,.08,0],ambient:.12,key:1.1,rim:.15},
+    rim:{dir:[.75,.55,-1],ambient:.17,key:.9,rim:1.25},
+    hair:{dir:[0,1,-1],ambient:.35,key:.75,rim:1.15},
+    top:{dir:[0,1,.03],ambient:.19,key:1.05,rim:.20},
+    bottom:{dir:[0,-1,.35],ambient:.16,key:1.0,rim:.2},
+    high:{dir:[-.3,.7,1],ambient:.79,key:.55,rim:.12},
+    low:{dir:[-.7,.7,.7],ambient:.095,key:.92,rim:.45},
+    golden:{dir:[1,.18,.5],ambient:.28,key:1.1,rim:.5,keyColor:'#ffb05e',fillColor:'#7f9ac9'},
+    blue:{dir:[-.4,.5,.7],ambient:.34,key:.65,rim:.5,keyColor:'#92bfff',fillColor:'#5d79a8'},
+    fog:{dir:[1,.8,-.4],ambient:.37,key:.92,rim:1.0,fog:.085},
+    dual:{dir:[1,.4,.6],ambient:.22,key:1.15,rim:.8,keyColor:'#ffb970',fillColor:'#70c9ff'}
+  };
+  const GRADES={neutral:{tint:[1,1,1],sat:1,contrast:1},cool:{tint:[.82,.94,1.17],sat:.84,contrast:1.05},warm:{tint:[1.16,1.02,.82],sat:1.0,contrast:1},teal:{tint:[.86,1.08,1.11],sat:.95,contrast:1.15},desat:{tint:[.99,1,1.02],sat:.3,contrast:1.06},bw:{tint:[1,1,1],sat:0,contrast:1.18},pastel:{tint:[1.05,1.02,1.08],sat:.64,contrast:.78},vivid:{tint:[1,1,1],sat:1.35,contrast:1.13}};
+  const SHOTS={els:12,ls:7,ws:4.1,fs:2.85,mfs:2.25,cs:1.95,ms:1.5,mcu:1.05,cu:.70,bcu:.54,ecu:.33};
+  function ease(t,mode){t=clamp(t,0,1);return mode==='linear'?t:mode==='in'?t*t:mode==='out'?1-(1-t)*(1-t):t*t*(3-2*t)}
+  function calcCamera(plan,t,aspect,free){
+    let target=plan.target||[0,1,0],shot=plan.shot||'fs',dist=SHOTS[shot]||4.7;
+    if(aspect<.8&&['els','ls','ws','fs'].includes(shot))dist*=.94;
+    let aimY=({els:.95,ls:.95,ws:1.02,fs:.98,mfs:1.18,cs:1.28,ms:1.42,mcu:1.52,cu:1.72,bcu:1.72,ecu:1.75})[shot]||1;
+    const aim=[target[0],aimY+(target[1]||0),target[2]];
+    let a=rad(plan.angle==='profile'?90:plan.angle==='rear'?180:plan.angle==='threequarter'?35:0),elev=plan.angle==='high'?rad(27):plan.angle==='low'?rad(-14):plan.angle==='ground'?rad(-23):0;
+    let fov=plan.focal?2*Math.atan(24/(2*clamp(Number(plan.focal),14,150))):rad(42),pan=0,tilt=0,roll=plan.angle==='dutch'?rad(17):0,truck=0,raise=0;
+    const comp=plan.composition||'center';
+    if(comp==='thirdleft')aim[0]+=.23*dist; else if(comp==='thirdright')aim[0]-=.23*dist;else if(comp==='negative')aim[0]-=.35*dist;
+    for(const m of (plan.moves||[])){
+      let p=ease((t-(m.start||0))/Math.max(.005,(m.end??1)-(m.start||0)),m.ease||'smooth');
+      let amp=Number.isFinite(+m.amount)?clamp(+m.amount,.1,3):1;
+      let sign=m.direction==='left'||m.direction==='ccw'||m.direction==='down'?-1:1;
+      switch(m.type){
+        case 'push':dist*=1-.42*p*amp/Math.max(1,amp);break;
+        case 'pull':dist*=1+.65*p*amp;break;
+        case 'orbit':a+=sign*rad(m.degrees||180)*p;break;
+        case 'spiral':a+=sign*rad(m.degrees||180)*p;dist*=1-.45*p;break;
+        case 'truck':truck+=sign*p*1.7*amp;break;
+        case 'pan':pan+=sign*rad(28)*p*amp;break;
+        case 'tilt':tilt+=sign*rad(20)*p*amp;break;
+        case 'crane':raise+=sign*p*1.8*amp;break;
+        case 'zoom':fov*=1-.45*p*(m.direction==='out'?-1:1);break;
+        case 'roll':roll+=sign*rad(25)*p;break;
+        case 'shake':truck+=Math.sin(t*91)*.035*amp;raise+=Math.cos(t*82)*.025*amp;break;
+      }
+    }
+    if(free){a+=free.yaw;elev=clamp(elev+free.pitch,-1.35,1.35);dist*=free.zoom}
+    const eye=[aim[0]+Math.sin(a)*dist*Math.cos(elev)+truck,aim[1]+Math.sin(elev)*dist+raise,aim[2]+Math.cos(a)*dist*Math.cos(elev)];
+    const center=[aim[0]+truck+Math.sin(a+PI/2)*Math.tan(pan)*dist,aim[1]+raise+Math.tan(tilt)*dist,aim[2]+Math.cos(a+PI/2)*Math.tan(pan)*dist];
+    if(plan.angle==='top'){eye[0]=aim[0];eye[1]=aim[1]+dist+1;eye[2]=aim[2]+.01}
+    let up=plan.angle==='top'?[0,0,-1]:[Math.sin(roll),Math.cos(roll),0];
+    return {eye,center,up,fov:clamp(fov,rad(12),rad(100)),aim};
+  }
+  class DirectorEngine{
+    constructor(canvas){
+      this.canvas=canvas;this.gl=canvas.getContext('webgl',{alpha:false,antialias:true,preserveDrawingBuffer:true});
+      if(!this.gl)throw new Error('浏览器无法启动 WebGL，请启用硬件加速或更换支持 WebGL 的浏览器。');
+      const g=this.gl;
+      function shader(type,src){let s=g.createShader(type);g.shaderSource(s,src);g.compileShader(s);if(!g.getShaderParameter(s,g.COMPILE_STATUS))throw Error(g.getShaderInfoLog(s));return s}
+      const pr=g.createProgram();g.attachShader(pr,shader(g.VERTEX_SHADER,VERT));g.attachShader(pr,shader(g.FRAGMENT_SHADER,FRAG));g.linkProgram(pr);if(!g.getProgramParameter(pr,g.LINK_STATUS))throw Error(g.getProgramInfoLog(pr));g.useProgram(pr);this.pr=pr;
+      this.a={p:g.getAttribLocation(pr,'aPos'),n:g.getAttribLocation(pr,'aNormal')};
+      this.u={};for(const k of ['Model','View','Projection','Color','Light','Fill','KeyColor','FillColor','Tint','Eye','FogColor','Ambient','Key','Rim','Sat','Contrast','Fog','Emissive','Alpha','Grid'])this.u[k]=g.getUniformLocation(pr,'u'+k);
+      this.meshes={};for(const [name,geom] of Object.entries({sphere:geoSphere(),box:geoBox(),cylinder:geoCylinder()})){const mesh={count:geom.idx.length};for(const [k,v] of [['p',geom.p],['n',geom.n]]){mesh[k]=g.createBuffer();g.bindBuffer(g.ARRAY_BUFFER,mesh[k]);g.bufferData(g.ARRAY_BUFFER,new Float32Array(v),g.STATIC_DRAW)}mesh.i=g.createBuffer();g.bindBuffer(g.ELEMENT_ARRAY_BUFFER,mesh.i);g.bufferData(g.ELEMENT_ARRAY_BUFFER,new Uint16Array(geom.idx),g.STATIC_DRAW);this.meshes[name]=mesh}
+      this.free={yaw:.48,pitch:.28,zoom:1.3};g.enable(g.DEPTH_TEST);g.enable(g.BLEND);g.blendFunc(g.SRC_ALPHA,g.ONE_MINUS_SRC_ALPHA);
+      this.drag=null;canvas.addEventListener('pointerdown',e=>{if(this.plan?.view!=='free')return;canvas.setPointerCapture(e.pointerId);this.drag=[e.clientX,e.clientY]});canvas.addEventListener('pointermove',e=>{if(!this.drag)return;this.free.yaw-=(e.clientX-this.drag[0])*.009;this.free.pitch=clamp(this.free.pitch+(e.clientY-this.drag[1])*.009,-1.1,1.2);this.drag=[e.clientX,e.clientY];this.draw(this.plan,this.t)});canvas.addEventListener('pointerup',()=>this.drag=null);canvas.addEventListener('wheel',e=>{if(this.plan?.view!=='free')return;e.preventDefault();this.free.zoom=clamp(this.free.zoom*(1+Math.sign(e.deltaY)*.09),.25,4);this.draw(this.plan,this.t)},{passive:false});
+    }
+    uniform(k,v){const g=this.gl,l=this.u[k];if(v.length===16)g.uniformMatrix4fv(l,false,v);else if(v.length===3)g.uniform3fv(l,v);else g.uniform1f(l,v)}
+    shape(name,m,color,emissive=0,alpha=1,grid=0){const g=this.gl,s=this.meshes[name];this.uniform('Model',m);this.uniform('Color',typeof color==='string'?rgb(color):color);this.uniform('Emissive',emissive);this.uniform('Alpha',alpha);this.uniform('Grid',grid);g.bindBuffer(g.ARRAY_BUFFER,s.p);g.enableVertexAttribArray(this.a.p);g.vertexAttribPointer(this.a.p,3,g.FLOAT,false,0,0);g.bindBuffer(g.ARRAY_BUFFER,s.n);g.enableVertexAttribArray(this.a.n);g.vertexAttribPointer(this.a.n,3,g.FLOAT,false,0,0);g.bindBuffer(g.ELEMENT_ARRAY_BUFFER,s.i);g.drawElements(g.TRIANGLES,s.count,g.UNSIGNED_SHORT,0)}
+    part(root,name,x,y,z,sx,sy,sz,col,rot=0,axis='z',em=0,alpha=1){let m=mm(root,trans(x,y,z));if(rot)m=mm(m,axis==='x'?rx(rot):axis==='y'?ry(rot):rz(rot));m=mm(m,scale(sx,sy,sz));this.shape(name,m,col,em,alpha)}
+    person(p,neutral,t,selected){
+      const col=neutral?'#a9b3bd':p.color,shade=rgb(col).map(v=>v*.76),dark=rgb(col).map(v=>v*.5);
+      let root=mm(trans(p.x||0,0,p.z||0),ry(rad(p.angle||0)));
+      this.part(trans(p.x||0,0,p.z||0),'sphere',0,.015,0,.84,.025,.62,'#18212b',0,'z',.3,.65);
+      let motion=p.pose==='walk'?Math.sin(t*PI*8)*.40:0, sitting=p.pose==='sit';
+      if(sitting)root=mm(root,trans(0,-.33,0));
+      this.part(root,'sphere',0,.93,0,.37,.28,.28,col);
+      this.part(root,'sphere',0,1.23,0,.49,.56,.32,col);
+      this.part(root,'cylinder',0,1.51,0,.13,.18,.13,shade);
+      this.part(root,'sphere',0,1.72,0,.32,.39,.33,col);
+      this.part(root,'sphere',0,1.70,.157,.065,.075,.075,col);
+      for(const s of [-1,1]){
+        this.part(root,'sphere',s*.082,1.75,.147,.057,.035,.032,dark);
+        this.part(root,'sphere',s*.275,1.39,0,.19,.20,.19,col);
+        let swing=s*motion;
+        let shoulder=mm(root,mm(trans(s*.285,1.37,0),rx(swing)));
+        this.part(shoulder,'sphere',s*.065,-.185,0,.14,.37,.14,shade,s*.16);
+        this.part(shoulder,'sphere',s*.10,-.36,0,.14,.145,.14,col);
+        this.part(shoulder,'sphere',s*.10,-.515,0,.12,.31,.135,shade);
+        this.part(shoulder,'sphere',s*.10,-.69,.012,.135,.16,.10,col);
+        let leg=mm(root,mm(trans(s*.112,.91,0),rx(sitting?-PI/2:swing*.75)));
+        this.part(leg,'sphere',0,-.217,0,.20,.45,.225,col);
+        this.part(leg,'sphere',0,-.44,0,.19,.17,.19,shade);
+        let lower=mm(leg,mm(trans(0,-.44,0),rx(sitting?PI/2:0)));
+        this.part(lower,'sphere',0,-.19,0,.155,.40,.16,shade);
+        this.part(lower,'sphere',0,-.405,.054,.165,.13,.29,col);
+      }
+      if(selected){const r=mm(trans(p.x||0,.025,p.z||0),scale(.95,.013,.95));this.shape('sphere',r,'#d7a247',.85,.48)}
+    }
+    draw(plan={},t=0){
+      this.plan=plan;this.t=t;const g=this.gl,c=this.canvas;
+      let w=Math.max(1,Math.round(c.clientWidth*Math.min(devicePixelRatio,2))),h=Math.max(1,Math.round(c.clientHeight*Math.min(devicePixelRatio,2)));if(c.width!==w||c.height!==h){c.width=w;c.height=h}g.viewport(0,0,w,h);
+      let ambient=LIGHTS[plan.light]||LIGHTS.neutral,grade=GRADES[plan.grade]||GRADES.neutral,light={...LIGHTS.neutral,...ambient,...(plan.lightParams||{})};
+      let fogColor=plan.environment==='day'?[.34,.4,.46]:[.085,.11,.15];
+      g.clearColor(...fogColor,1);g.clear(g.COLOR_BUFFER_BIT|g.DEPTH_BUFFER_BIT);g.useProgram(this.pr);
+      const people=plan.people||[],target=people.find(p=>p.id===plan.targetId)||people[0];
+      const cameraPlan={...plan,target:target?[target.x||0,0,target.z||0]:[0,0,0]};
+      if(plan.view==='top'){cameraPlan.angle='top';cameraPlan.shot='ls';cameraPlan.moves=[];cameraPlan.composition='center';cameraPlan.target=[0,0,0]}
+      if(plan.view==='free'){cameraPlan.shot='ls';cameraPlan.angle='eye';cameraPlan.moves=[];cameraPlan.composition='center';cameraPlan.target=[0,0,0]}
+      let cam=calcCamera(cameraPlan,t,w/h,plan.view==='free'?this.free:null);
+      this.uniform('View',look(cam.eye,cam.center,cam.up));this.uniform('Projection',persp(cam.fov,w/h,.045,100));
+      this.uniform('Eye',cam.eye);this.uniform('Light',light.dir);this.uniform('Fill',[-light.dir[0],.35,1]);this.uniform('KeyColor',rgb(light.keyColor));this.uniform('FillColor',rgb(light.fillColor));this.uniform('Ambient',light.ambient);this.uniform('Key',light.key);this.uniform('Rim',light.rim);
+      this.uniform('Tint',grade.tint);this.uniform('Sat',grade.sat);this.uniform('Contrast',grade.contrast);this.uniform('Fog',plan.effect==='fog'?.085:light.fog||0);this.uniform('FogColor',fogColor);
+      this.shape('box',mm(trans(0,-.075,0),scale(24,.12,24)),plan.environment==='day'?'#707d84':'#394650',0,1,1);
+      if(plan.view==='camera'){
+        this.part(trans(0,0,-8),'box',0,2.4,0,21,5,.12,plan.environment==='day'?'#6b777e':'#26333d');
+        for(let i=-3;i<=3;i++)this.part(trans(0,0,-7.9),'box',i*2.5,2.3,0,.035,4.7,.04,'#40505c');
+      }
+      // Transparent shadows draw before the articulated procedural models.
+      for(const p of people)this.person(p,plan.neutral,t,plan.view!=='camera'&&plan.selectedId===p.id);
+      if(plan.effect==='spark')for(let i=0;i<35;i++){const q=i*1.618,px=Math.sin(q*6+t*2)*2.1,pz=Math.cos(q*3+t)*1.5,py=.2+((i*.143+t*.5)%1)*3;this.part(trans(0,0,0),'sphere',px,py,pz,.035,.035,.035,'#ffb957',0,'z',1,.8)}
+      if(plan.view!=='camera'){
+        const main=calcCamera({...plan,target:cameraPlan.target},t,w/h,null),pos=main.eye;
+        this.part(trans(0,0,0),'box',pos[0],pos[1],pos[2],.28,.23,.34,'#f4bb55',0,'z',.65);
+        this.part(trans(0,0,0),'sphere',pos[0],pos[1]-.13,pos[2],.12,.12,.12,'#b7dfff',0,'z',.9);
+        const l=norm(light.dir).map(v=>v*3);this.part(trans(0,0,0),'sphere',l[0],l[1]+1.1,l[2],.22,.22,.22,'#fff1a0',0,'z',1);
+      }
+      return cam;
+    }
+  }
+  window.DirectorEngine=DirectorEngine;
+  window.DirectorMath={calcCamera,clamp,LIGHTS,GRADES,SHOTS};
+})();
+</script><script>(function(root){
+ 'use strict';
+ // Optional, user-enabled browser transport. No service credentials are bundled.
+ function endpoint(base,route){
+   const u=new URL(String(base).trim());
+   if(u.protocol!=='https:'||u.username||u.password||u.search||u.hash)throw Error('网页版 API 地址必须是无凭据、无查询参数的 HTTPS 地址');
+   u.pathname=u.pathname.replace(/\/$/,'')+route;return u.toString();
+ }
+ async function request(kind,b){
+   const routes={chat:'/chat/completions',image:'/images/generations','edit-image':'/images/edits'};
+   if(!routes[kind])throw Error('不支持的 API 类型');
+   if(typeof b.model!=='string'||!b.model.trim())throw Error('请填写模型 ID');
+   const url=endpoint(b.base,routes[kind]),headers=b.key?{Authorization:'Bearer '+b.key}:{},size=b.ratio==='9:16'?'1024x1536':['16:9','4:3'].includes(b.ratio)?'1536x1024':'1024x1024';
+   let payload;
+   if(kind==='edit-image'){
+     if(!/^data:image\/(png|jpeg|webp);base64,/.test(b.reference||''))throw Error('请先上传有效参考图');
+     const blob=await (await fetch(b.reference)).blob();
+     payload=new FormData();payload.append('model',b.model);payload.append('prompt',b.prompt);payload.append('image',blob,'reference.'+blob.type.split('/')[1]);
+   }else{
+     headers['Content-Type']='application/json';
+     if(kind==='chat'){
+       let content=b.user;
+       if(/^data:image\/(png|jpeg|webp);base64,/.test(b.reference||''))content=[{type:'text',text:b.user},{type:'image_url',image_url:{url:b.reference}}];
+       payload=JSON.stringify({model:b.model,messages:[{role:'system',content:b.system},{role:'user',content}],temperature:.3});
+     }else payload=JSON.stringify({model:b.model,prompt:b.prompt,size,n:1});
+   }
+   let response;
+   try{response=await fetch(url,{method:'POST',headers,body:payload,credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(90000)});}catch{throw Error('无法连接 HTTPS 模型服务，可能未开放跨域 (CORS)。请检查地址或使用本地服务。')}
+   let data;try{data=await response.json()}catch{throw Error('模型服务未返回有效 JSON (HTTP '+response.status+')')}
+   if(!response.ok)throw Error(String(data.error?.message||data.message||'模型服务请求失败 (HTTP '+response.status+')').slice(0,700));
+   if(kind==='chat'){
+     let text=data.choices?.[0]?.message?.content;if(Array.isArray(text))text=text.map(v=>v.text||'').join('');
+     if(typeof text!=='string')throw Error('模型未返回兼容文本');return {text};
+   }
+   const img=data.data?.[0],image=img?.b64_json?'data:image/png;base64,'+img.b64_json:img?.url;
+   if(typeof image!=='string'||!/^https:\/\/|^data:image\/(png|jpeg|webp);base64,/.test(image))throw Error('模型未返回支持的图片格式');
+   return {image};
+ }
+ root.DirectorTransport={endpoint,request};
+})(typeof window!=='undefined'?window:globalThis);
+</script><script>(async function(){
+ 'use strict';
+ const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)], C=window.DirectorCatalog.C;
+ const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const clone=x=>JSON.parse(JSON.stringify(x)), uid=()=>globalThis.crypto?.randomUUID?.()||'id-'+Date.now()+'-'+Math.random().toString(36).slice(2);
+ const KEY='director-workbench-public-v1', palette=['#ef4444','#f97316','#f59e0b','#facc15','#a3e635','#65a30d','#22c55e','#10b981','#14b8a6','#06b6d4','#38bdf8','#3b82f6','#1d4ed8','#6366f1','#8b5cf6','#a855f7','#d946ef','#ec4899','#f472b6','#fb7185','#991b1b','#9a3412','#854d0e','#365314','#14532d','#134e4a','#164e63','#1e3a8a','#581c87','#831843','#8d6e63','#d6b78a','#f5e6d3','#ffffff','#d1d5db','#9ca3af','#6b7280','#374151','#1f2937','#111111'];
+ const themes=[
+   {name:'琥珀 · 午夜',bg:'#0d1420',panel:'#131e2c',panel2:'#1b2a3a',line:'#2b3b4f',text:'#f1f4f8',muted:'#9aabc1',accent:'#ffb54c'},
+   {name:'黑曜 · 电蓝',bg:'#101827',panel:'#172337',panel2:'#22344a',line:'#324963',text:'#eff5ff',muted:'#a9bad2',accent:'#64b0ff'},
+   {name:'紫青 · 霓虹',bg:'#141223',panel:'#201b32',panel2:'#2d2943',line:'#433b61',text:'#f7f1ff',muted:'#b5accd',accent:'#43e2c9'},
+   {name:'黑白 · 极简',bg:'#f0f3f7',panel:'#ffffff',panel2:'#e9edf2',line:'#cbd2db',text:'#1a2330',muted:'#596679',accent:'#1c63d6'}
+ ];
+ const defaultState=()=>({schema:1,mode:'video',open:null,selected:{composition:['center'],light:['rembrandt'],motion:['static'],grade:['neutral'],shot:['fs'],angle:['eye'],effect:['none'],global:['short'],style:['fantasy']},enabled:{sound:false,face:false,global:true,style:true},details:{},custom:{},overrides:{},hidden:{},people:[{id:uid(),name:'人物 A',color:'#e66f59',x:0,z:0,angle:0,pose:'stand',shot:'fs'}],personId:null,targetId:null,view:'camera',ratio:'16:9',loop:true,guides:false,neutral:false,tracks:[],advanced:false,description:{video:'',image:'',edit:''},image:{purpose:'character',type:'三视图',ratio:'16:9',resolution:'2K',background:'纯白',layout:'左侧肖像＋右侧三视图'},edit:{purpose:'variant',locks:[...window.DirectorCatalog.editPurposes.variant.locks],change:''},templates:{face:'人物神态：{content}',sound:'音效：{content}'},theme:{...themes[0],background:'',opacity:1,blur:0,brightness:.5},savedThemes:[],cache:{},combos:{},ai:null,api:{base:'',model:'',imageBase:'',imageModel:'',auto:false,direct:false},presets:[]});
+ let st=defaultState(), message='', messageType='', filter='', group='', timer=null, currentT=0,playing=false,lastFrame=0,engine=null, busy=false,reference=null, generatedImage=null;
+ try{let raw=localStorage.getItem(KEY);if(raw){const old=JSON.parse(raw);st={...st,...old,description:{...st.description,...old.description},theme:{...themes[0],...old.theme},api:{...st.api,...old.api}}}}catch{}
+ if(!st.people?.length)st.people=defaultState().people;
+ if(!st.people.some(p=>p.id===st.personId))st.personId=st.people[0].id;
+ if(!st.people.some(p=>p.id===st.targetId))st.targetId=st.people[0].id;
+ const sessionKey=k=>{try{return sessionStorage.getItem(k)||''}catch{return ''}}; const apiKeys={text:sessionKey('director-public-key-text'),image:sessionKey('director-public-key-image')};
+ const isLocalServer=()=>location.protocol==='http:'&&['localhost','127.0.0.1','[::1]'].includes(location.hostname);
+ const isHosted=()=>location.protocol==='https:'&&!isLocalServer();
+ const allCats=['composition','light','motion','grade','shot','angle','focus','lens','language','environment','effect','people','sound','face','editing','global','style'];
+ const imageCats=['purpose','composition','light','grade','angle','lens','style','global'], editCats=['editPurpose','style','global','light','grade'];
+ const ratioMap={'16:9':16/9,'9:16':9/16,'1:1':1,'4:3':4/3,'2.39:1':2.39};
+ // Public edition uses only its generic built-in catalog.
+ const catLabel=k=>C[k]?.label||({people:'人物调度',purpose:'生图用途',editPurpose:'改图用途'}[k]||k);
+ const options=k=>[...(C[k]?.options||[]),...(st.custom[k]||[])].filter(o=>!(st.hidden[k]||[]).includes(o.id)).map(o=>({...o,...(st.overrides[k+'|'+o.id]||{})}));
+ const find=(k,id)=>options(k).find(o=>o.id===id);
+ const chosen=k=>(st.selected[k]||[]).map(id=>find(k,id)).filter(Boolean);
+ const active=k=>!C[k]?.toggle||!!st.enabled[k];
+ const first=k=>active(k)?chosen(k)[0]:null;
+ const optionKey=(k,o)=>k+'|'+o.id;
+ const optionDetails=(k,o)=>st.details[optionKey(k,o)]||{};
+ function save(){clearTimeout(timer);$('#save-status').innerHTML='<i></i>保存中';timer=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(st));$('#save-status').innerHTML='<i></i>本地已保存'}catch{$('#save-status').textContent='存储空间不足';toast('本地存储空间不足，请导出备份。')}},180)}
+ function toast(s){let t=$('#toast');t.textContent=s;t.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.classList.remove('show'),3000)}
+ function note(s,type=''){message=s;messageType=type;$('#api-message').textContent=s;$('#api-message').className='message '+type;$('#footer-status').textContent=s||'准备就绪'}
+ function btn(text,act,data='',cls='small-button'){return '<button class="'+cls+'" data-act="'+act+'" data-val="'+E(data)+'">'+E(text)+'</button>'}
+ function chip(text,act,data,active=false,dot=''){return '<button class="chip'+(active?' active':'')+'" data-act="'+act+'" data-val="'+E(data)+'">'+(dot?'<span class="dot '+(dot==='pending'?'pending':'')+'"></span>':'')+E(text)+'</button>'}
+ function check(label,act,checked,val=''){return '<label class="switch-btn"><input type="checkbox" data-change="'+act+'" data-val="'+E(val)+'" '+(checked?'checked':'')+'> '+E(label)+'</label>'}
+ function selectHtml(ls,value,act,val=''){return '<select data-change="'+act+'" data-val="'+E(val)+'">'+ls.map(v=>'<option value="'+E(v)+'" '+(v===value?'selected':'')+'>'+E(v)+'</option>').join('')+'</select>'}
+ function inputHtml(label,value,act,val='',type='text'){return '<div class="field"><label>'+E(label)+'</label><input type="'+type+'" data-change="'+act+'" data-val="'+E(val)+'" value="'+E(value)+'"></div>'}
+ function renderNav(){
+  $('#mode-nav').innerHTML=[['video','视频预演'],['image','生图'],['edit','改图']].map(([k,v])=>'<button class="'+(st.mode===k?'active':'')+'" data-act="mode" data-val="'+k+'">'+v+'</button>').join('');
+  const cats=st.mode==='video'?allCats:st.mode==='image'?imageCats:editCats;
+  $('#category-bar').innerHTML=cats.map(k=>'<button class="category '+(st.open===k?'active':'')+'" data-act="category" data-val="'+k+'">'+(chosen(k).length&&active(k)?'<span class="mark"></span>':'')+E(catLabel(k))+'<span class="chev">'+(st.open===k?'▴':'▾')+'</span></button>').join('');
+  $('#video-workspace').hidden=st.mode!=='video';$('#image-workspace').hidden=st.mode==='video';
+  $('#desc-title').textContent=st.mode==='edit'?'修改描述':'画面描述';
+  $('#description').value=st.description[st.mode]||'';
+  $('#description-count').textContent=$('#description').value.length+' 字';
+ }
+ function detailText(k,o){const d=optionDetails(k,o);return Object.entries(d).filter(([key,val])=>val&&o.details?.some(m=>m.name===key)).map(([key,val])=>key+'：'+val).join('，')}
+ function detailBlock(k,o){
+   let details=o.details||[],d=optionDetails(k,o),key=optionKey(k,o);
+   const preview=o.preview!=null||st.cache[key];
+   return '<div class="detail-panel"><div class="details-head"><strong>'+E(o.name)+'</strong><div class="actionbar">'+btn('编辑','edit-option',key)+btn('＋模块','add-module',key)+(st.mode==='video'&&['light','motion','composition','grade','shot','angle','effect','environment'].includes(k)?btn(st.cache[key]?'重新生成预演':preview?'AI 优化预演':'AI 生成预演','ai-preview',key):'')+'</div></div><p>'+E(o.text)+'</p>'+(!preview&&st.mode==='video'&&['light','motion','composition','grade','effect'].includes(k)?'<p class="small-note">尚无专用三维参数；可调用 API 生成并保存。</p>':'')+details.map((m,i)=>'<div class="detail-row"><span class="detail-label">'+E(m.name)+'</span>'+m.opts.map(v=>chip(v,'detail',JSON.stringify([k,o.id,m.name,v]),d[m.name]===v)).join('')+btn('＋','add-detail',JSON.stringify([k,o.id,i]),'text-button')+btn('删除模块','remove-module',JSON.stringify([k,o.id,i]),'text-button')+'</div>').join('')+'</div>';
+ }
+ function renderOptions(){
+   let k=st.open,el=$('#options-panel');
+   if(!k){el.innerHTML='';return}
+   if(k==='people'){el.innerHTML=renderPeople();return}
+   if(k==='purpose'||k==='editPurpose'){const is=k==='purpose',list=is?window.DirectorCatalog.imagePurposes:window.DirectorCatalog.editPurposes,cur=is?st.image.purpose:st.edit.purpose;el.innerHTML='<div class="panel-heading"><h3>'+catLabel(k)+'</h3></div><div class="chips">'+Object.entries(list).map(([id,o])=>chip(o.name,is?'image-purpose':'edit-purpose',id,cur===id)).join('')+'</div>';return}
+   const c=C[k];if(!c){el.innerHTML='';return}
+   const all=options(k), groups=[...new Set(all.map(o=>o.group).filter(Boolean))], relevant=all.filter(o=>(!group||o.group===group)&&(!filter||((o.name+' '+o.text).toLowerCase().includes(filter.toLowerCase()))));
+   let isPreview=st.mode==='video'&&['composition','light','motion','grade','shot','angle','effect','environment'].includes(k);
+   el.innerHTML='<div class="panel-heading"><h3>'+E(c.label)+'</h3><div class="option-search">'+(c.toggle?check('启用','enable',active(k),k):'')+(c.ai?'<span class="muted">需 API 反推</span>'+btn('输出格式','format',k):'')+(all.length>14?'<input type="search" id="opt-search" placeholder="搜索关键字" value="'+E(filter)+'">'+(groups.length?selectHtml(['全部分类',...groups],group||'全部分类','group'):''):'')+btn('＋ 自定义','add-option',k)+'</div></div>';
+   if(!active(k)){el.innerHTML+='<div class="small-note">模块已关闭，不会参与最终提示词。开启后可选择预设与自定义内容。</div>';return}
+   el.innerHTML+='<div class="chips">'+relevant.map(o=>chip(o.name,'select',k+'|'+o.id,(st.selected[k]||[]).includes(o.id),isPreview?(o.preview!=null||st.cache[optionKey(k,o)]?'ready':'pending'):'')).join('')+'</div>';
+   if(!relevant.length)el.innerHTML+='<p class="muted">没有匹配的选项。</p>';
+   if(k==='motion')el.innerHTML+='<div class="detail-row" style="margin-top:10px">'+check('复合运镜高级模式','advanced',st.advanced)+(st.advanced?btn('＋附加运镜','add-track')+btn('AI 优化组合','ai-combo')+btn('保存组合','save-combo'):'')+'</div>';
+   if(k==='motion'&&st.advanced)el.innerHTML+=renderTracks();
+   el.innerHTML+=chosen(k).map(o=>detailBlock(k,o)).join('');
+   if(c.ai)el.innerHTML+='<p class="small-note">此模块使用画面描述、所选项及其他已选摄影语言进行智能反推；未成功调用 API 时不输出该字段。</p>';
+ }
+ function renderPeople(){
+   const p=st.people.find(q=>q.id===st.personId)||st.people[0],range=(label,k,min,max,step,unit='')=>'<div class="field"><label>'+label+' <b class="range-value" id="person-'+k+'">'+E(p[k])+unit+'</b></label><input type="range" min="'+min+'" max="'+max+'" step="'+step+'" value="'+E(p[k])+'" data-person-range="'+k+'"></div>';
+   return '<div class="panel-heading"><h3>人物调度 <span class="muted">· 仅预演，不输出提示词</span></h3><div class="actionbar">'+btn('＋ 添加人物','add-person')+btn('删除人物','delete-person')+'</div></div><div class="person-layout"><div class="person-list">'+st.people.map(q=>'<button class="person-item '+(q.id===p.id?'active':'')+'" data-act="person" data-val="'+q.id+'"><span class="person-dot" style="background:'+E(q.color)+'"></span>'+E(q.name)+(q.id===st.targetId?' <small>· 主体</small>':'')+'</button>').join('')+'</div><div class="person-controls">'+inputHtml('角色名称',p.name,'person-name')+'<div class="field"><label>取景主体</label>'+btn(p.id===st.targetId?'当前取景主体':'设为取景主体','target-person')+'</div>'+range('左右位置','x',-4,4,.1)+range('前后位置','z',-4,4,.1)+'<div class="field full"><label>身体朝向</label><div class="chips">'+[['正面',0],['左侧',270],['背面',180],['右侧',90]].map(([label,v])=>chip(label,'person-direction',v,p.angle%360===v)).join('')+'</div></div>'+range('自由旋转','angle',0,360,1,'°')+'<div class="field"><label>预期景别 / 设为主体时应用</label><select data-change="person-shot">'+C.shot.options.map(o=>'<option value="'+o.id+'" '+(p.shot===o.id?'selected':'')+'>'+E(o.name)+'</option>').join('')+'</select></div><div class="field"><label>人物姿态</label><select data-change="person-pose"><option value="stand" '+(p.pose==='stand'?'selected':'')+'>站立</option><option value="walk" '+(p.pose==='walk'?'selected':'')+'>行走演示</option><option value="sit" '+(p.pose==='sit'?'selected':'')+'>坐姿</option></select></div><div class="field full"><label>占位颜色</label><div class="palette">'+palette.map(c=>'<button class="swatch '+(c===p.color?'active':'')+'" style="background:'+c+'" title="'+c+'" data-act="person-color" data-val="'+c+'"></button>').join('')+'</div><div class="color-line"><input type="color" data-change="person-color" value="'+E(p.color)+'"><input type="text" data-change="person-color" value="'+E(p.color)+'" placeholder="#RRGGBB"><span class="muted">自由色盘 / HEX</span></div></div></div></div>';
+ }
+ function renderTracks(){
+   return st.tracks.map((m,i)=>{
+    const start=trackStart(m,i),end=Math.min(100,start+Number(m.duration||40));
+    return '<div class="track-card"><div class="track-head"><strong>附加运镜 '+(i+1)+'</strong><div style="flex:1"></div>'+btn('删除','remove-track',i,'text-button')+'</div><div class="track"><div class="field"><label>运动类型</label><select data-change="track" data-val="'+i+'|id">'+options('motion').filter(o=>o.id!=='static').map(o=>'<option value="'+E(o.id)+'" '+(o.id===m.id?'selected':'')+'>'+E(o.name)+'</option>').join('')+'</select></div><div class="field"><label>触发方式</label>'+selectHtml(['同步执行','延时触发','节点触发','顺序执行'],m.trigger,'track',i+'|trigger')+'</div><div class="field"><label>触发进度 '+start+'%</label><input type="range" min="0" max="95" value="'+m.start+'" data-change="track" data-val="'+i+'|start"></div><div class="field"><label>持续比例 '+m.duration+'%</label><input type="range" min="5" max="100" value="'+m.duration+'" data-change="track" data-val="'+i+'|duration"></div><div class="trackbar"><i style="left:'+start+'%;width:'+Math.max(0,end-start)+'%"></i></div></div></div>';
+   }).join('');
+ }
+ function trackStart(m,i){if(m.trigger==='同步执行')return 0;if(m.trigger==='顺序执行')return i===0?60:Math.min(95,trackStart(st.tracks[i-1],i-1)+Number(st.tracks[i-1].duration));return Math.min(95,Number(m.start)||0)}
+ function moveFrom(o){
+   if(!o)return null;let raw=st.cache[optionKey('motion',o)]?.move||o.preview;if(!raw||typeof raw!=='object')return null;
+   const d=optionDetails('motion',o),out={...raw};if(d['运动速度'])out.amount=d['运动速度']==='快速'?1.5:d['运动速度']==='缓慢'?.65:1;
+   if(d['运动方向'])out.direction=({'向左':'left','向右':'right','向下':'down','向上':'up'})[d['运动方向']];
+   if(d['环绕方向'])out.direction=d['环绕方向']==='逆时针'?'ccw':'cw';
+   if(d['环绕角度'])out.degrees=parseInt(d['环绕角度'])||180;
+   out.ease=({'匀速':'linear','逐渐加速':'in','逐渐减速':'out'})[d['过渡节奏']]||'smooth';return out;
+ }
+ function signature(){return JSON.stringify([st.mode,st.description[st.mode],Object.fromEntries(Object.keys(C).filter(k=>active(k)).map(k=>[k,chosen(k).map(o=>[o.id,o.text,detailText(k,o)])])),st.tracks,st.advanced,st.templates,st.image,st.edit])}
+ function comboKey(){return JSON.stringify([allCats.filter(k=>C[k]&&!['sound','face','global','style'].includes(k)).map(k=>chosen(k).map(o=>[k,o.id,o.preview,optionDetails(k,o),st.cache[optionKey(k,o)]])),st.advanced?st.tracks:[]])}
+ function buildPlan(){
+   let cs=k=>first(k), prev=k=>{let o=cs(k);if(!o)return null;const c=st.cache[optionKey(k,o)];return c?.value??o.preview};
+   let main=moveFrom(cs('motion')),moves=[];
+   if(main)moves.push({...main,start:0,end:st.advanced&&st.tracks.some(x=>x.trigger==='顺序执行')?.6:1});
+   if(st.advanced)st.tracks.forEach((m,i)=>{const o=find('motion',m.id),v=moveFrom(o);if(v){let s=trackStart(m,i);moves.push({...v,start:s/100,end:Math.min(1,(s+Number(m.duration))/100)})}});
+   let light=prev('light')||'neutral',lights=chosen('light').filter(o=>o.preview||st.cache[optionKey('light',o)]);
+   let lightParams=st.cache[cs('light')?optionKey('light',cs('light')):'']?.lightParams;
+   if(lights.length>1){let base=DirectorMath.LIGHTS[light]||DirectorMath.LIGHTS.neutral,other=DirectorMath.LIGHTS[lights[1].preview]||DirectorMath.LIGHTS.neutral;lightParams={...lightParams,ambient:Math.min(.8,(base.ambient+other.ambient)/2+.1),rim:Math.max(base.rim,other.rim,.5),fillColor:other.keyColor||'#d5e4ff'}}
+   const selectedPerson=st.people.find(p=>p.id===st.targetId);let shot=st.targetShotOverride||prev('shot')||selectedPerson?.shot||'fs';
+   let plan={people:st.people,selectedId:st.personId,targetId:st.targetId,view:st.view,neutral:st.neutral,shot,angle:prev('angle')||'eye',composition:prev('composition')||'center',light,lightParams,grade:prev('grade')||'neutral',environment:prev('environment')||'studio',effect:chosen('effect').map(o=>st.cache[optionKey('effect',o)]?.value??o.preview).find(v=>v&&v!=='none')||'none',focal:+prev('lens')||null,moves};
+   let combo=st.combos[comboKey()];if(combo?.moves)plan.moves=combo.moves;if(combo?.light)plan.light=combo.light;if(combo?.grade)plan.grade=combo.grade;
+   return plan;
+ }
+ function fit(){
+   if(st.mode!=='video')return;const body=$('#stage-body'),el=$('#viewfinder'),r=ratioMap[st.ratio]||16/9;
+   const h=body.clientHeight-24,w=body.clientWidth-24;if(w<=0||h<=0)return;
+   let width=Math.min(w,h*r),height=width/r;el.style.width=width+'px';el.style.height=height+'px';el.style.aspectRatio=String(r);
+ }
+ function draw(){
+   if(st.mode!=='video'||!engine)return;fit();try{engine.draw(buildPlan(),currentT)}catch(err){$('#canvas-error').hidden=false;$('#canvas-error').textContent='三维预演异常：'+err.message}
+   $('#timeline').value=Math.round(currentT*1000);$('#progress-text').textContent=Math.round(currentT*100)+'%';
+ }
+ function renderVideo(){
+   $('#view-controls').innerHTML=[['camera','摄影机'],['free','自由视角'],['top','俯视']].map(([k,v])=>'<button class="'+(st.view===k?'active':'')+'" data-act="view" data-val="'+k+'">'+v+'</button>').join('');
+   $('#preview-label').textContent=({camera:'摄影视角',free:'自由视角 · 拖拽旋转',top:'场景调度'})[st.view];
+   $('#ratio-control').value=st.ratio;$('#frame-ratio').textContent=st.ratio;$('#frame-shot').textContent=(st.targetShotOverride?find('shot',st.targetShotOverride)?.name:first('shot')?.name)||'默认景别';$('#person-count').textContent=st.people.length+' 人';
+   $('#guides').classList.toggle('visible',st.guides);$('#guide-toggle').checked=st.guides;$('#neutral-toggle').checked=st.neutral;$('#loop-toggle').checked=st.loop;$('#play-btn').textContent=playing?'Ⅱ':'▶';
+   let missing=allCats.filter(k=>['light','motion','composition','grade','shot','angle','effect'].includes(k)).flatMap(k=>chosen(k).filter(o=>o.preview==null&&!st.cache[optionKey(k,o)]).map(o=>o.name));
+   const hints=[];if(missing.length)hints.push('待生成专用预演：'+missing.join('、')+'；使用当前已有参数预览。');
+   if(chosen('focus').length||chosen('lens').some(o=>detailText('lens',o)))hints.push('焦点与光圈细节用于提示词，当前未模拟真实景深。');
+   if(st.advanced&&st.tracks.length)hints.push('组合运动按预演百分比触发，不限制实际视频时长。');
+   if(!hints.length)hints.push('实时摄影机与人物调度 · 可播放运动、拖动进度、导出预演截图。');
+   $('#preview-notice').textContent=hints.join(' ');$('#preview-notice').classList.toggle('warn',missing.length>0);
+   requestAnimationFrame(draw);
+ }
+ function renderImage(){
+   const is=st.mode==='image',p=is?window.DirectorCatalog.imagePurposes[st.image.purpose]:window.DirectorCatalog.editPurposes[st.edit.purpose];
+   if(!p)return;let el=$('#image-workspace');
+   el.innerHTML='<div class="stage-header"><div class="stage-title"><span class="live-mark"></span><h2>'+E(p.name)+'</h2></div><div class="stage-actions"><label class="file-label">＋ 参考图片<input type="file" id="reference-file" accept="image/*"></label>'+btn('清除图片','clear-reference')+'</div></div><div class="image-main"><div class="asset-preview">'+(generatedImage?'<img src="'+E(generatedImage)+'" alt="模型生成结果">':reference?'<img src="'+E(reference)+'" alt="原始参考图">':'<div class="placeholder"><b>▧</b><strong>'+(is?'生图工作区':'改图参考区')+'</strong><span>上传参考图片或输入描述，生成对应的结构化提示词</span></div>')+'</div>';
+   if(is)el.innerHTML+='<div class="image-grid"><div class="field"><label>资产类型</label>'+selectHtml(p.types,st.image.type,'image-field','type')+'</div><div class="field"><label>画幅比例</label>'+selectHtml(['16:9','9:16','1:1','4:3'],st.image.ratio,'image-field','ratio')+'</div><div class="field"><label>分辨率</label>'+selectHtml(['1080p','2K','4K'],st.image.resolution,'image-field','resolution')+'</div><div class="field"><label>背景</label>'+selectHtml(['纯白','纯灰','实景','透明背景（模型支持时）'],st.image.background,'image-field','background')+'</div><div class="field"><label>排版</label>'+selectHtml(['左侧肖像＋右侧三视图','单图构图','多视图并排','宫格排列'],st.image.layout,'image-field','layout')+'</div></div>';
+   else el.innerHTML+='<div class="field"><label>必须保持不变的内容</label><div class="lock-grid">'+p.locks.map(v=>'<label><input type="checkbox" data-change="lock" data-val="'+E(v)+'" '+(st.edit.locks.includes(v)?'checked':'')+'> '+E(v)+'</label>').join('')+'</div></div>';
+   el.innerHTML+='<div class="image-actions">'+btn(is?'调用生图 API':'调用改图 API','image-generate','','primary-button')+(generatedImage?btn('保存图片','save-image','','secondary-button'):'')+'</div><span class="small-note">图片不会自动上传。智能整合可将参考图发送至视觉模型；改图 API 将发送参考图，普通生图生成仅发送提示词。</span></div>';
+ }
+ function fieldLine(k){let list=chosen(k);return list.length&&active(k)?list.map(o=>o.text+(detailText(k,o)?'（'+detailText(k,o)+'）':'')).join('；'):''}
+ function buildPrompt(){
+   const l=[],add=(k,name)=>{const v=fieldLine(k);if(v)l.push((name||C[k].field)+'：'+v)};
+   let desc=(st.description[st.mode]||'').trim();if(st.mode!=='video'&&st.ai?.signature===signature()&&st.ai.description)desc=st.ai.description;if(desc)l.push((st.mode==='edit'?'修改内容':'画面描述')+'：'+desc);
+   if(st.mode==='image'){const p=window.DirectorCatalog.imagePurposes[st.image.purpose];l.push('生成类型：'+p.name+' · '+st.image.type,'画面要求：'+p.defaults,'画幅：'+st.image.ratio+'；分辨率：'+st.image.resolution+'；背景：'+st.image.background,'排版：'+st.image.layout)}
+   if(st.mode==='edit'){const p=window.DirectorCatalog.editPurposes[st.edit.purpose];l.push('编辑类型：'+p.name,'编辑要求：'+p.description);if(st.edit.locks.length)l.push('保持不变：'+st.edit.locks.join('、')+'。')}
+   if(st.mode==='video'){
+     for(const k of ['shot','angle','composition','light','motion','grade','focus','lens','language','environment','editing'])add(k);
+     if(st.advanced&&st.tracks.length)l.push('复合运镜：'+st.tracks.map((m,i)=>{const o=find('motion',m.id);return (o?.name||m.id)+'（'+m.trigger+(m.trigger==='延时触发'||m.trigger==='节点触发'?'，在'+trackStart(m,i)+'%进度触发':'')+'，持续约'+m.duration+'%预演进度）'}).join('；'));
+     const valid=st.ai?.signature===signature()?st.ai:null;
+     if(active('face')&&chosen('face').length&&valid?.face)l.push(st.templates.face.replaceAll('{content}',valid.face).replaceAll('{keywords}',chosen('face').map(o=>o.name).join('、')));
+     add('effect');if(active('sound')&&chosen('sound').length&&valid?.sound)l.push(st.templates.sound.replaceAll('{content}',valid.sound).replaceAll('{keywords}',chosen('sound').map(o=>o.name).join('、')));
+   }else for(const k of ['composition','light','grade','angle','lens'])add(k);
+   // Required fixed template headings; never add person调度, preview palette, positions or pose state.
+   add('global','全局修饰词');add('style','视觉风格');
+   return l.join('\n\n');
+ }
+ function renderPrompt(){
+   const result=buildPrompt();$('#prompt').value=result;$('#prompt-count').textContent=result.length+' 字';
+   const visible=st.mode==='video'?allCats:(st.mode==='image'?imageCats:editCats);
+   $('#selected-summary').innerHTML=visible.filter(k=>C[k]&&active(k)&&chosen(k).length).map(k=>'<span class="summary-tag">'+E(C[k].label)+' <b>'+E(chosen(k).map(o=>o.name).join(' / '))+'</b></span>').join('');
+   let needs=st.mode==='video'&&['face','sound'].filter(k=>active(k)&&chosen(k).length&&st.ai?.signature!==signature()).map(k=>catLabel(k));
+   $('#prompt-bottom').textContent=needs?.length?'待智能反推：'+needs.join('、')+'，成功调用 API 后才输出。':'人物调度始终只用于三维预演；未选及关闭模块不写入提示词。';
+   $('#generate-prompt').disabled=busy;$('#generate-prompt').textContent=busy?'生成中…':'✦ 智能整合';
+   $('#api-message').textContent=message;$('#api-message').className='message '+messageType;
+ }
+ function render(){renderNav();renderOptions();if(st.mode==='video')renderVideo();else renderImage();renderPrompt();applyTheme();save()}
+ function applyTheme(){
+   const t=st.theme,root=document.documentElement,lum=hex=>{let a=hex.match(/\w\w/g)?.map(x=>parseInt(x,16))||[0,0,0];return .2126*a[0]+.7152*a[1]+.0722*a[2]};
+   for(const key of ['bg','panel','panel2','line','text','muted','accent'])if(/^#[0-9a-f]{6}$/i.test(t[key]))root.style.setProperty('--'+key,t[key]);
+   root.style.setProperty('--accentText',lum(t.accent)>150?'#111a24':'#ffffff');root.style.setProperty('--soft',t.accent+'20');root.style.setProperty('--panelOpacity',Math.max(.4,Math.min(1,t.opacity??1)));root.style.colorScheme=lum(t.bg)>160?'light':'dark';
+   const b=$('#backdrop');b.style.backgroundImage=t.background&&String(t.background).startsWith('data:image/')?'url("'+t.background+'")':'none';b.style.filter='blur('+Number(t.blur||0)+'px) brightness('+Number(t.brightness??.5)+')';
+ }
+ function modal(title,body,action='保存',id='modal-submit'){let d=$('#modal');$('#modal-content').innerHTML='<div class="modal-head"><h2>'+E(title)+'</h2>'+btn('✕','close-modal','','text-button')+'</div><div class="modal-body">'+body+'</div><div class="modal-actions">'+btn('取消','close-modal')+(action?'<button class="primary-button" id="'+id+'">'+E(action)+'</button>':'')+'</div>';if(!d.open)d.showModal()}
+ function closeModal(){$('#modal').close()}
+ function optionModal(k,id=null){
+   let o=id?find(k,id):null;
+   modal((o?'编辑':'新增')+catLabel(k)+'选项','<div class="field"><label>关键字名称</label><input id="option-name" type="text" value="'+E(o?.name||'')+'" placeholder="例如：冷暖双色轮廓光"></div><div class="field"><label>专业提示词描述</label><textarea id="option-text" rows="4">'+E(o?.text||'')+'</textarea></div><div class="field"><label>控制模块（一行一个，格式：名称|选项1|选项2）</label><textarea id="option-mods" rows="4">'+E((o?.details||[]).map(m=>[m.name,...m.opts].join('|')).join('\n'))+'</textarea></div><div class="actionbar">'+btn('✦ AI 扩展描述与模块','ai-option',k)+(o?btn('删除选项','delete-option',k+'|'+id):'')+'</div><p class="small-note">自定义选项与内置选项统一展示；保存后可再调用 AI 生成专用预演。</p>');
+   $('#modal-submit').onclick=()=>{let name=$('#option-name').value.trim(),text=$('#option-text').value.trim();if(!name||!text)return toast('请填写名称及描述。');if(options(k).some(q=>q.id!==id&&q.name===name))return toast('相同名称已存在。');let details=$('#option-mods').value.split('\n').map(x=>x.split('|').map(y=>y.trim()).filter(Boolean)).filter(x=>x.length>=2).map(x=>({name:x[0],opts:x.slice(1)}));if(o)st.overrides[k+'|'+id]={...(st.overrides[k+'|'+id]||{}),name,text,details};else{let obj={id:uid(),name,text,preview:null,details};(st.custom[k]||=[]).push(obj);st.selected[k]=C[k].multi?[...(st.selected[k]||[]),obj.id]:[obj.id]}closeModal();render();toast('选项已保存')};
+ }
+ function editModule(k,id,idx=null){
+   let o=find(k,id);if(!o)return;let m=idx===null?null:o.details[idx];modal(m?'编辑细节选项':'新增控制模块','<div class="field"><label>模块名称</label><input type="text" id="module-name" value="'+E(m?.name||'')+'"></div><div class="field"><label>预设选项（每行一个）</label><textarea id="module-options" rows="5">'+E(m?.opts.join('\n')||'')+'</textarea></div>');
+   $('#modal-submit').onclick=()=>{let name=$('#module-name').value.trim(),opts=$('#module-options').value.split(/[\n,，、]/).map(x=>x.trim()).filter(Boolean);if(!name||!opts.length)return toast('请填写模块名与选项');let d=clone(o.details||[]);if(idx===null)d.push({name,opts});else d[idx]={name,opts};st.overrides[k+'|'+id]={...(st.overrides[k+'|'+id]||{}),details:d};closeModal();render();toast('控制模块已保存')};
+ }
+ function apiModal(){
+   modal('API 设置','<p class="small-note">兼容 OpenAI 风格接口。Base URL 例如 https://api.example.com/v1，须使用 HTTPS 且支持跨域访问。API 密钥仅保留在本次浏览器会话，不写入备份。</p>'+ (isHosted()?'<label class="switch-btn"><input id="direct-api" type="checkbox" '+(st.api.direct?'checked':'')+'> 启用 HTTPS 模型服务直连（仅支持允许 CORS 的服务）</label><p class="small-note">启用后提示词、参考图及你输入的 API 密钥直接发送到你指定的模型服务，不经过本站服务器。请确认服务地址可信；请只填写你本人拥有使用权限的密钥。</p>':'')+'<div class="field"><label>文本 / 代码模型 Base URL</label><input type="url" id="api-base" placeholder="https://…/v1" value="'+E(st.api.base)+'"></div><div class="modal-grid"><div class="field"><label>模型 ID</label><input id="api-model" type="text" value="'+E(st.api.model)+'"></div><div class="field"><label>API 密钥</label><input id="api-key" type="password" value="'+E(apiKeys.text)+'"></div></div><div class="field"><label>生图 / 改图 Base URL</label><input id="image-base" type="url" value="'+E(st.api.imageBase)+'"></div><div class="modal-grid"><div class="field"><label>图片模型 ID</label><input id="image-model" type="text" value="'+E(st.api.imageModel)+'"></div><div class="field"><label>图片 API 密钥</label><input id="image-key" type="password" value="'+E(apiKeys.image)+'"></div></div><label class="switch-btn"><input id="auto-api" type="checkbox" '+(st.api.auto?'checked':'')+'> 选中缺少预演的选项时自动调用文本 API</label><div class="warn-box">不配置 API 也能运行本地三维预演与普通提示词生成。智能神态、音效及新增专用预演需要可用的模型服务。</div><div class="actionbar">'+btn('测试文本服务','api-test')+'</div><p id="api-test-status" class="small-note"></p>');
+   $('#modal-submit').onclick=()=>{readApiInputs();closeModal();render();toast('API 配置已保存')};
+ }
+ function readApiInputs(){st.api.base=$('#api-base').value.trim().replace(/\/$/,'');st.api.model=$('#api-model').value.trim();st.api.imageBase=$('#image-base').value.trim().replace(/\/$/,'');st.api.imageModel=$('#image-model').value.trim();st.api.auto=$('#auto-api').checked;st.api.direct=!!document.querySelector('#direct-api')?.checked;apiKeys.text=$('#api-key').value;apiKeys.image=$('#image-key').value;try{sessionStorage.setItem('director-public-key-text',apiKeys.text);sessionStorage.setItem('director-public-key-image',apiKeys.image)}catch{}save()}
+ function themeModal(){
+   const t=st.theme,all=[...themes,...st.savedThemes];modal('界面主题','<div class="theme-grid">'+all.map((q,i)=>'<button class="theme-card '+(q.name===t.name?'active':'')+'" data-act="theme-preset" data-val="'+i+'"><div class="theme-sample" style="background:'+E(q.bg)+'"><span style="background:'+E(q.accent)+'"></span><i style="background:'+E(q.panel2)+'"></i></div><strong>'+E(q.name)+'</strong></button>').join('')+'</div><div class="modal-grid">'+[['bg','背景'],['panel','面板'],['panel2','控件'],['accent','强调色'],['text','文字'],['muted','次级文字'],['line','边框']].map(([k,v])=>'<div class="field"><label>'+v+'</label><div class="color-field"><input type="color" data-change="theme-color" data-val="'+k+'" value="'+E(t[k])+'"><input id="theme-'+k+'" type="text" data-change="theme-color" data-val="'+k+'" value="'+E(t[k])+'"></div></div>').join('')+'</div><div class="actionbar"><label class="file-label">＋ 上传背景 / 提取配色<input type="file" id="theme-file" accept="image/*"></label>'+btn('提取背景配色','extract-colors')+btn('移除背景','clear-background')+'</div><div class="field"><label>面板不透明度</label><input type="range" min=".4" max="1" step=".05" value="'+(t.opacity??1)+'" data-change="theme-range" data-val="opacity"></div><div class="field"><label>背景亮度</label><input type="range" min=".1" max="1" step=".05" value="'+(t.brightness??.5)+'" data-change="theme-range" data-val="brightness"></div><div class="field"><label>背景模糊</label><input type="range" min="0" max="20" value="'+(t.blur||0)+'" data-change="theme-range" data-val="blur"></div><div class="field"><label>保存自定义主题名称（可选）</label><input type="text" id="theme-name" placeholder="我的主题"></div>');
+   $('#modal-submit').onclick=()=>{let name=$('#theme-name').value.trim();if(name){st.theme.name=name;st.savedThemes=st.savedThemes.filter(x=>x.name!==name);st.savedThemes.push(clone(st.theme))}closeModal();applyTheme();save();toast('主题已保存')};
+ }
+ function resourceModal(){
+   const customCount=Object.values(st.custom).flat().length,cacheCount=Object.keys(st.cache).length;modal('资源与备份','<div class="resource-list"><div><span>公开基础光影条目</span><strong>'+C.light.options.length+'</strong></div><div><span>自定义关键字</span><strong>'+customCount+'</strong></div><div><span>AI 预演资产</span><strong>'+cacheCount+'</strong></div><div><span>复合预演缓存</span><strong>'+Object.keys(st.combos).length+'</strong></div><div><span>自定义主题</span><strong>'+st.savedThemes.length+'</strong></div></div><div class="actionbar">'+btn('导出项目 JSON','export-data')+'<label class="file-label">导入项目<input type="file" id="import-file" accept="application/json,.json"></label>'+btn('恢复内置选项','restore-options')+'</div><h3>已保存组合</h3><div class="resource-list">'+(st.presets.length?st.presets.map((p,i)=>'<div><span>'+E(p.name)+'</span><div class="actionbar">'+btn('加载','load-preset',i)+btn('删除','delete-preset',i)+'</div></div>').join(''):'<div class="muted">暂无组合预设。</div>')+'</div><p class="small-note">备份包含选项、动画参数、主题、人物调度与提示词设定，不包含 API 密钥；导入不会修改当前 API 配置。</p>',null)
+ }
+ async function apiRequest(kind,body){
+   if(location.protocol!=='https:'||!st.api.direct)throw Error('请在 HTTPS 网页的 API 设置中启用模型服务直连；服务必须支持浏览器跨域请求。');
+   return DirectorTransport.request(kind,body);
+ }
+ async function chat(system,user,referenceImage){
+   if(!st.api.base||!st.api.model)throw Error('请先配置文本 API 地址与模型 ID。');
+   const data=await apiRequest('chat',{base:st.api.base,model:st.api.model,key:apiKeys.text,system,user,reference:referenceImage});return data.text;
+ }
+ function parseJson(s){let a=String(s).trim().replace(/^\x60\x60\x60(?:json)?\s*/i,'').replace(/\s*\x60\x60\x60$/,'');let start=a.indexOf('{'),end=a.lastIndexOf('}');if(start<0||end<start)throw Error('模型输出不是有效 JSON');return JSON.parse(a.slice(start,end+1))}
+ async function generatePrompt(){
+   if(st.mode!=='video'&&st.api.base&&st.api.model&&!busy){busy=true;renderPrompt();note('正在结合参考图、选项及描述反推提示词…');const sig=signature();
+     try{let data=parseJson(await chat('你是生图与改图提示词助手。返回 JSON {"description":"中文的完整画面或改图描述"}。必须保留用户要求及锁定项，仅补充可见内容和描述细节，不改动固定模板结构。不确定的视觉细节不要杜撰。',JSON.stringify({mode:st.mode,basePrompt:buildPrompt(),input:st.description[st.mode],locks:st.mode==='edit'?st.edit.locks:[]}),reference||undefined));if(sig!==signature())throw Error('生成期间设置已变化，请重新生成。');if(typeof data.description!=='string'||!data.description.trim())throw Error('模型没有返回描述。');st.ai={signature:sig,description:data.description.trim()};note('图片提示词反推完成。','ok');save()}catch(err){note(err.message,'error')}finally{busy=false;renderPrompt()}return}
+   if(busy)return;const needs=st.mode==='video'?['face','sound'].filter(k=>active(k)&&chosen(k).length):[];if(!needs.length){note('固定结构提示词已组装；没有启用需要 API 的智能字段。','ok');renderPrompt();return}
+   busy=true;renderPrompt();note('正在通过模型反推人物神态 / 音效…');const sig=signature();
+   try{let data=parseJson(await chat('你是影视提示词助手。只输出JSON对象，所请求的字段 face 和/或 sound 为中文字符串。忠实于已选关键字与画面描述，不新增对白，不修改固定格式，不杜撰动作。心声或旁白遵循闭嘴规则。',JSON.stringify({fields:needs,description:st.description.video,selected:Object.fromEntries(Object.keys(C).filter(k=>active(k)&&chosen(k).length).map(k=>[k,chosen(k).map(o=>({name:o.name,description:o.text,details:optionDetails(k,o)}))]))})));
+   if(sig!==signature())throw Error('生成期间设置已变化，请重新生成。');let out={signature:sig};for(const k of needs){if(typeof data[k]!=='string'||!data[k].trim())throw Error('模型缺少 '+catLabel(k)+' 字段');out[k]=data[k].trim();if(k==='face'&&chosen(k).some(o=>['inner','narration'].includes(o.id)))out[k]+='；画面中未发言的角色保持闭嘴' }st.ai=out;note('智能字段已生成，固定模板已更新。','ok');save()}catch(err){note(err.message,'error')}finally{busy=false;renderPrompt()}
+ }
+ const validMoves=['static','push','pull','orbit','spiral','truck','pan','tilt','crane','zoom','roll','shake'];
+ function validateMove(v){if(!v||!validMoves.includes(v.type))throw Error('不支持的运动类型');return {type:v.type,amount:Math.max(.1,Math.min(3,Number(v.amount)||1)),degrees:Math.max(5,Math.min(360,Number(v.degrees)||180)),direction:['left','right','cw','ccw','up','down','out'].includes(v.direction)?v.direction:'right',ease:['linear','in','out','smooth'].includes(v.ease)?v.ease:'smooth',start:Math.max(0,Math.min(.95,Number(v.start)||0)),end:Math.max(.05,Math.min(1,Number(v.end)||1))}}
+ async function aiPreview(k,id){
+   const o=find(k,id);if(!o)return;
+   const key=optionKey(k,o);if(aiPreview.running?.has(key))return;aiPreview.running??=new Set();aiPreview.running.add(key);note('正在生成并校验 '+o.name+' 的预演参数…');try{
+    let accepted={light:Object.keys(DirectorMath.LIGHTS),grade:Object.keys(DirectorMath.GRADES),composition:['center','thirdleft','thirdright','negative'],shot:Object.keys(DirectorMath.SHOTS),angle:['eye','high','low','top','ground','profile','threequarter','rear','dutch'],effect:['none','spark','fog'],environment:['studio','day','night']};
+    const raw=parseJson(await chat('你是三维预演助手。返回JSON对象，不允许任意可执行代码。motion 返回 {"move":{"type":"push","amount":1,"degrees":180,"direction":"right","ease":"smooth"}}，type允许 '+validMoves.join(',')+'；其他分类仅返回 {"value":"受支持键"}。如果只能近似模拟，请返回 note 说明。不得声称未支持的效果可准确渲染。',JSON.stringify({category:k,name:o.name,description:o.text,details:optionDetails(k,o),allowed:accepted[k]})));
+    let result;if(k==='motion')result={move:validateMove(raw.move)};else{if(!accepted[k]?.includes(raw.value))throw Error('模型返回了不支持的预演参数');result={value:raw.value}}
+    st.cache[key]={...result,note:String(raw.note||'参数化近似预演'),version:1};save();render();note(o.name+'：预演参数已验证并保存。'+(raw.note?' '+raw.note:''),'ok')
+   }catch(err){note(err.message,'error')}finally{aiPreview.running.delete(key)}
+ }
+ async function aiCombo(){
+   note('正在生成组合预演轨迹…');try{let key=comboKey(),raw=parseJson(await chat('将选定的组合运镜转为JSON {"moves":[{"type":"orbit","start":0,"end":1,"degrees":90,"direction":"cw","amount":1,"ease":"smooth"}]}。只允许这些运动类型：'+validMoves.join(',')+'。start/end 为0到1的预演进度，尊重触发模式，禁止其他代码。',JSON.stringify({main:first('motion'),tracks:st.tracks,selected:Object.keys(C).filter(k=>active(k)).map(k=>({category:k,options:chosen(k).map(o=>o.name)}))})));
+   if(!Array.isArray(raw.moves)||raw.moves.length>12||!raw.moves.length)throw Error('运动数组格式无效');let moves=raw.moves.map(validateMove);if(moves.some(m=>m.end<=m.start))throw Error('触发区间无效');st.combos[key]={moves,version:1};render();note('组合轨迹已校验并缓存。','ok')}catch(err){note(err.message,'error')}
+ }
+ async function aiOption(k){
+   let name=$('#option-name').value.trim(),desc=$('#option-text').value.trim();if(!name)return toast('请先输入名称');try{let data=parseJson(await chat('根据摄影语言术语返回 JSON {"text":"中文专业描述","details":[{"name":"控制模块","opts":["预设一","预设二"]}]}。只输出 JSON。',JSON.stringify({category:catLabel(k),name,desc})));if(typeof data.text!=='string')throw Error('模型描述格式不正确');$('#option-text').value=data.text;$('#option-mods').value=Array.isArray(data.details)?data.details.filter(m=>typeof m.name==='string'&&Array.isArray(m.opts)).map(m=>[m.name,...m.opts.map(String)].join('|')).join('\n'):'';toast('AI 扩展完成，请确认保存')}catch(err){toast(err.message)}
+ }
+ async function imageGenerate(){
+   if(!st.api.imageBase||!st.api.imageModel)return note('请先在 API 设置中配置生图/改图服务。','error');if(st.mode==='edit'&&!reference)return note('改图需要上传参考图片。','error');
+   note('正在请求图片模型…');try{const d=await apiRequest(st.mode==='edit'?'edit-image':'image',{base:st.api.imageBase,model:st.api.imageModel,key:apiKeys.image,prompt:buildPrompt(),ratio:st.image.ratio,reference:st.mode==='edit'?reference:undefined});generatedImage=d.image;renderImage();note('模型图片已返回。','ok')}catch(err){note(err.message,'error')}
+ }
+ function download(data,name,type='text/plain;charset=utf-8'){const blob=data instanceof Blob?data:new Blob([data],{type}),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+ function resizeImage(file,max=1600){return new Promise((res,rej)=>{const url=URL.createObjectURL(file),i=new Image();i.onload=()=>{let s=Math.min(1,max/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.round(i.width*s);c.height=Math.round(i.height*s);c.getContext('2d').drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(url);res(c.toDataURL('image/jpeg',.78))};i.onerror=()=>{URL.revokeObjectURL(url);rej(Error('无法读取图片'))};i.src=url})}
+ function extractColors(){
+   if(!st.theme.background)return toast('请先上传背景图片。');let img=new Image();img.onload=()=>{let c=document.createElement('canvas');c.width=c.height=40;let ctx=c.getContext('2d');ctx.drawImage(img,0,0,40,40);let d=ctx.getImageData(0,0,40,40).data,avg=[0,0,0],best=[255,175,70],score=0;for(let i=0;i<d.length;i+=4){let a=[d[i],d[i+1],d[i+2]];a.forEach((x,j)=>avg[j]+=x/1600);let max=Math.max(...a),min=Math.min(...a),v=(max-min)*Math.min(max/170,1);if(v>score){score=v;best=a}}let h=a=>'#'+a.map(v=>Math.round(Math.max(0,Math.min(255,v))).toString(16).padStart(2,'0')).join('');st.theme={...st.theme,name:'图片提取主题',bg:h(avg.map(v=>v*.21)),panel:h(avg.map(v=>v*.30+8)),panel2:h(avg.map(v=>v*.4+15)),line:h(avg.map(v=>v*.55+22)),accent:h(best.map(v=>v*.8+45)),text:'#f4f6fa',muted:'#aebed0'};applyTheme();save();themeModal();toast('已提取主色与强调色')};img.src=st.theme.background
+ }
+ function changePerson(k,v){let p=st.people.find(q=>q.id===st.personId);if(p)p[k]=v}
+ function selectOption(k,id){
+   const c=C[k],o=find(k,id);if(!o)return;
+   let old=st.selected[k]||[];
+   if(c.multi){if(k==='effect'&&id==='none')st.selected[k]=['none'];else{let next=old.includes(id)?old.filter(x=>x!==id):[...old,id];st.selected[k]=k==='effect'?next.filter(x=>x!=='none'):next}}
+   else st.selected[k]=old.includes(id)?[]:[id];
+   if(k==='shot')st.targetShotOverride=null;currentT=0;render();if(st.mode==='video'&&st.api.auto&&st.api.base&&['light','motion','composition','grade','shot','angle','effect','environment'].includes(k)&&chosen(k).some(v=>v.id===id)&&o.preview==null&&!st.cache[optionKey(k,o)])aiPreview(k,id)
+ }
+ document.addEventListener('click',e=>{
+   let b=e.target.closest('[data-act]');if(!b)return;let a=b.dataset.act,v=b.dataset.val||'',k,id,i;
+   switch(a){
+    case 'mode':st.mode=v;st.open=v==='video'?'motion':v==='image'?'purpose':'editPurpose';filter=group='';playing=false;currentT=0;generatedImage=null;render();break;
+    case 'category':st.open=st.open===v?null:v;filter=group='';render();break;
+    case 'select':[k,id]=v.split('|');selectOption(k,id);break;
+    case 'view':st.view=v;renderVideo();save();break;
+    case 'detail':{let [k,id,m,value]=JSON.parse(v),key=k+'|'+id;st.details[key]||={};if(st.details[key][m]===value)delete st.details[key][m];else st.details[key][m]=value;render();break}
+    case 'add-option':optionModal(v);break;
+    case 'edit-option':[k,id]=v.split('|');optionModal(k,id);break;
+    case 'ai-option':aiOption(v);break;
+    case 'delete-option':[k,id]=v.split('|');if(confirm('删除此选项？')){(st.hidden[k]||=[]).push(id);st.selected[k]=(st.selected[k]||[]).filter(x=>x!==id);closeModal();render()}break;
+    case 'add-module':[k,id]=v.split('|');editModule(k,id);break;
+    case 'add-detail':[k,id,i]=JSON.parse(v);editModule(k,id,i);break;
+    case 'remove-module':[k,id,i]=JSON.parse(v);{let o=find(k,id);let details=clone(o.details||[]);details.splice(i,1);st.overrides[k+'|'+id]={...(st.overrides[k+'|'+id]||{}),details};render()}break;
+    case 'ai-preview':[k,id]=v.split('|');aiPreview(k,id);break;
+    case 'ai-combo':aiCombo();break;
+    case 'add-track':st.tracks.push({id:'push',trigger:'延时触发',start:30,duration:40});render();break;
+    case 'remove-track':st.tracks.splice(+v,1);render();break;
+    case 'save-combo':modal('保存运镜组合','<div class="field"><label>组合名称</label><input type="text" id="preset-name" placeholder="例如：缓慢环绕推进"></div>');$('#modal-submit').onclick=()=>{let n=$('#preset-name').value.trim();if(!n)return toast('请输入名称');st.presets.push({name:n,selected:clone(st.selected),details:clone(st.details),advanced:st.advanced,tracks:clone(st.tracks)});closeModal();render();toast('组合已保存')};break;
+    case 'add-person':{let p={id:uid(),name:'人物 '+(Math.max(0,...st.people.map(p=>Number(String(p.name).match(/\d+$/)?.[0])||0))+1),color:palette.find(c=>!st.people.some(p=>p.color===c))||'#'+Math.floor(Math.random()*16777215).toString(16).padStart(6,'0'),x:(st.people.length%5-2)*.65,z:-Math.floor(st.people.length/5)*.8,angle:0,pose:'stand',shot:'fs'};st.people.push(p);st.personId=p.id;render();break}
+    case 'person':st.personId=v;renderOptions();draw();save();break;
+    case 'delete-person':if(st.people.length===1){toast('至少保留一个预演人物');break}st.people=st.people.filter(p=>p.id!==st.personId);st.personId=st.people[0].id;if(!st.people.find(p=>p.id===st.targetId))st.targetId=st.personId;render();break;
+    case 'target-person':st.targetId=st.personId;{let p=st.people.find(x=>x.id===st.personId);if(p)st.targetShotOverride=p.shot}render();break;
+    case 'person-direction':changePerson('angle',+v);render();break;
+    case 'person-color':changePerson('color',v);render();break;
+    case 'format':modal('自定义'+catLabel(v)+'输出格式','<div class="field"><label>输出模板（{content} 表示模型结果，{keywords} 表示选择项）</label><textarea id="format-text" rows="4">'+E(st.templates[v])+'</textarea></div>');$('#modal-submit').onclick=()=>{let text=$('#format-text').value;if(!text.includes('{content}'))return toast('模板中必须包含 {content}');st.templates[v]=text;closeModal();render()};break;
+    case 'close-modal':closeModal();break;
+    case 'api-test':readApiInputs();$('#api-test-status').textContent='测试中…';chat('请仅回复 OK','连通测试').then(x=>{$('#api-test-status').textContent='连接成功：'+x.slice(0,80)}).catch(err=>{$('#api-test-status').textContent=err.message});break;
+    case 'theme-preset':{let t=[...themes,...st.savedThemes][+v];st.theme={...st.theme,...t};applyTheme();themeModal();save();break}
+    case 'extract-colors':extractColors();break;
+    case 'clear-background':st.theme.background='';applyTheme();themeModal();save();break;
+    case 'export-data':download(JSON.stringify({...st,api:{base:'',model:'',imageBase:'',imageModel:'',auto:false,direct:false}},null,2),'director-workbench-backup.json','application/json');toast('项目备份已导出');break;
+    case 'restore-options':if(confirm('恢复隐藏的内置选项？')){st.hidden={};render();resourceModal()}break;
+    case 'load-preset':{let p=st.presets[+v];if(p){st.selected=clone(p.selected);st.details=clone(p.details);st.advanced=p.advanced;st.tracks=clone(p.tracks);closeModal();render();toast('已加载组合')}}break;
+    case 'delete-preset':st.presets.splice(+v,1);save();resourceModal();break;
+    case 'image-purpose':st.image.purpose=v;st.image.type=window.DirectorCatalog.imagePurposes[v].types[0];render();break;
+    case 'edit-purpose':st.edit.purpose=v;st.edit.locks=[...window.DirectorCatalog.editPurposes[v].locks];render();break;
+    case 'clear-reference':reference=null;generatedImage=null;renderImage();break;
+    case 'image-generate':imageGenerate();break;
+    case 'save-image':if(generatedImage){let a=document.createElement('a');a.href=generatedImage;a.download='director-image.png';a.target='_blank';a.rel='noopener';a.click()}break;
+   }
+ });
+ document.addEventListener('change',async e=>{
+   const x=e.target,a=x.dataset.change,v=x.dataset.val||'';
+   if(x.id==='reference-file'&&x.files[0]){try{reference=await resizeImage(x.files[0],1800);generatedImage=null;renderImage()}catch(err){toast(err.message)}return}
+   if(x.id==='theme-file'&&x.files[0]){try{st.theme.background=await resizeImage(x.files[0]);applyTheme();save();toast('背景图已应用，可点击提取配色。')}catch(err){toast(err.message)}return}
+   if(x.id==='import-file'&&x.files[0]){try{let data=JSON.parse(await x.files[0].text());if(data.schema!==1||!Array.isArray(data.people)||!data.people.length||!data.selected||!data.theme)throw Error('不是有效的工作台备份');if(!confirm('导入将覆盖当前工作台设置，继续？'))return;st={...defaultState(),...data,api:st.api};if(!st.people.some(p=>p.id===st.targetId))st.targetId=st.people[0].id;closeModal();render();toast('备份已导入')}catch(err){toast(err.message)}return}
+   if(!a)return;
+   switch(a){
+    case 'enable':st.enabled[v]=x.checked;render();break;
+    case 'group':group=x.value==='全部分类'?'':x.value;renderOptions();break;
+    case 'advanced':st.advanced=x.checked;render();break;
+    case 'track':{let [i,k]=v.split('|');st.tracks[+i][k]=['start','duration'].includes(k)?+x.value:x.value;render();break}
+    case 'person-name':changePerson('name',x.value.trim()||'人物');render();break;
+    case 'person-color':if(/^#[0-9a-f]{6}$/i.test(x.value)){changePerson('color',x.value);render()}else toast('请输入 #RRGGBB 格式');break;
+    case 'person-shot':changePerson('shot',x.value);if(st.personId===st.targetId)st.targetShotOverride=x.value;render();break;
+    case 'person-pose':changePerson('pose',x.value);render();break;
+    case 'theme-color':if(/^#[0-9a-f]{6}$/i.test(x.value)){st.theme[v]=x.value;applyTheme();save();let t=$('#theme-'+v);if(t)t.value=x.value;let c=$('input[type=color][data-val="'+v+'"]');if(c)c.value=x.value}break;
+    case 'theme-range':st.theme[v]=+x.value;applyTheme();save();break;
+    case 'image-field':st.image[v]=x.value;render();break;
+    case 'lock':st.edit.locks=x.checked?[...st.edit.locks,v]:st.edit.locks.filter(y=>y!==v);renderPrompt();save();break;
+   }
+ });
+ document.addEventListener('input',e=>{
+   let x=e.target;if(x.id==='opt-search'){filter=x.value;let pos=x.selectionStart;renderOptions();let next=$('#opt-search');if(next){next.focus();next.setSelectionRange(pos,pos)}}
+   if(x.dataset.personRange){let k=x.dataset.personRange;changePerson(k,+x.value);let label=$('#person-'+k);if(label)label.textContent=x.value+(k==='angle'?'°':'');draw();save()}
+ });
+ $('#description').addEventListener('input',e=>{st.description[st.mode]=e.target.value;$('#description-count').textContent=e.target.value.length+' 字';renderPrompt();save()});
+ $('#reset-desc-btn').onclick=()=>{st.description[st.mode]='';render()};
+ $('#api-btn').onclick=apiModal;$('#theme-btn').onclick=themeModal;$('#data-btn').onclick=resourceModal;
+ $('#reset-btn').onclick=()=>{if(confirm('重置当前选项及画面描述？自定义资源、主题与人物保留。')){let d=defaultState();st.selected=d.selected;st.targetShotOverride=null;st.details={};st.tracks=[];st.advanced=false;st.enabled=d.enabled;st.description[st.mode]='';currentT=0;render()}};
+ $('#ratio-control').onchange=e=>{st.ratio=e.target.value;renderVideo();save()};
+ $('#guide-toggle').onchange=e=>{st.guides=e.target.checked;renderVideo();save()};
+ $('#neutral-toggle').onchange=e=>{st.neutral=e.target.checked;renderVideo();save()};
+ $('#loop-toggle').onchange=e=>{st.loop=e.target.checked;save()};
+ $('#timeline').oninput=e=>{currentT=+e.target.value/1000;playing=false;$('#play-btn').textContent='▶';draw()};
+ $('#play-btn').onclick=()=>{playing=!playing;if(playing&&currentT>=1)currentT=0;lastFrame=performance.now();renderVideo()};
+ $('#restart-btn').onclick=()=>{currentT=0;draw()};
+ $('#copy-prompt').onclick=async()=>{try{await navigator.clipboard.writeText(buildPrompt());toast('提示词已复制')}catch{$('#prompt').focus();$('#prompt').select();document.execCommand('copy');toast('提示词已复制')}};
+ $('#export-prompt').onclick=()=>{download(buildPrompt(),'director-prompt.txt');toast('提示词已导出')};
+ $('#generate-prompt').onclick=generatePrompt;
+ $('#snap-btn').onclick=()=>{if(!engine)return toast('WebGL 未启动');draw();$('#preview').toBlob(b=>{if(b)download(b,'director-preview.png','image/png')},'image/png')};
+ $('#collapse-prompt').onclick=()=>{let b=$('#workspace-layout');b.classList.toggle('collapsed');$('#collapse-prompt').textContent=b.classList.contains('collapsed')?'展开 ◂':'收起 ▸';requestAnimationFrame(draw)};
+ try{engine=new DirectorEngine($('#preview'));new ResizeObserver(()=>{if(st.mode==='video')draw()}).observe($('#stage-body'));window.directorDebug={getState:()=>clone(st),getPlan:buildPlan,camera:()=>DirectorMath.calcCamera(buildPlan(),currentT,ratioMap[st.ratio]),getPrompt:buildPrompt}}catch(err){$('#canvas-error').hidden=false;$('#canvas-error').textContent=err.message;note(err.message,'error')}
+ function loop(now){if(playing&&st.mode==='video'){currentT+=Math.min(100,now-lastFrame)/6500;lastFrame=now;if(currentT>=1){if(st.loop)currentT%=1;else{currentT=1;playing=false;$('#play-btn').textContent='▶'}}draw()}requestAnimationFrame(loop)}
+ render();requestAnimationFrame(loop);
+})();
+
+
+</script>
+</body>
+</html>
